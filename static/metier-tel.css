@@ -54,9 +54,10 @@
   .textes.pile-textes.apparition li.vu::before { transform: scaleX(1); }
 }
 @media (max-width: 700px) {
-  /* Textes réglementaires : tout centré dans chaque bloc */
-  .textes.pile-textes li, .textes.pile-textes li > div { align-items: center; text-align: center; }
-  .textes.pile-textes .statut { align-self: center; }
+  /* Textes réglementaires au fer à gauche. Centrer un paragraphe de quarante
+     mots sur 393 px donne un bloc en escalier qu'on relit deux fois. */
+  .textes.pile-textes li, .textes.pile-textes li > div { align-items: flex-start; text-align: left; }
+  .textes.pile-textes .statut { align-self: flex-start; }
   /* Haut de page aéré : fil d'Ariane masqué, chapeau réduit à sa première phrase, plus d'espace */
   .hero .ariane { display: none; }
   .hero .ch-plus { display: none; }

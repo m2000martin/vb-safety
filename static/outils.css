@@ -237,6 +237,9 @@ header.top .ecrire:hover { border-color: #fff; }
   body.a-outil [id] { scroll-margin-top: 136px; }
 }
 @media (max-width: 1040px) { .outil-nav { top: 60px; } }
+/* L'en-tête passe de 72 à 60 px sous 1040 px : la barre de chapitres suit, sinon
+   une bande de page de 12 px apparaît entre les deux et défile derrière elle. */
+@media (max-width: 1040px) { .chapters { top: 60px !important; } }
 @media (max-width: 640px) { .outil-nav .brand { display: none; } }
 
 /* Le menu propre à l'outil n'est plus affiché : l'en-tête du site suffit */
@@ -256,6 +259,13 @@ body.a-outil [id] { scroll-margin-top: 88px; }
   .hero-facts li { flex-direction: column; align-items: center; text-align: center; }
   main .card, .ob, .feat, .pillar, .epi-line, .eh-block, .reg-list li, .steps4 li, .role { text-align: center; }
   main .card .icon-tile, .ob-ico, .feat .icon-tile, .pillar .icon, .epi-line-ico, .role-head { margin-left: auto; margin-right: auto; justify-content: center; }
+  /* L'icône et le titre restent centrés, le corps du texte revient au fer à gauche :
+     un paragraphe de cinq lignes centré se lit mal, les débuts de ligne ne s'alignent
+     sur rien et l'œil doit chercher le départ de chaque ligne. */
+  main .card p, .ob p, .feat p, .pillar p, .epi-line p, .eh-block p, .reg-list li p, .steps4 li p, .role p,
+  main .card li, .ob li, .feat li, .pillar li, .eh-block li, .role li,
+  .tool, .tool span, .ob .tool { text-align: left; }
+  .tool > div { justify-content: flex-start; }
   .epi-line { flex-direction: column; }
   .why-points, .adapt-list, .promises, .steps { text-align: left; }
   .steps4 li::before { left: 50%; transform: translateX(-50%); }

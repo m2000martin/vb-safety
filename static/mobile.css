@@ -16,11 +16,16 @@
   .mm-open .mm-ico { background: transparent; }
   .mm-open .mm-ico::before { transform: translateY(5px) rotate(45deg); }
   .mm-open .mm-ico::after { transform: translateY(-5px) rotate(-45deg); }
-  .top.mm-open .onglets { display: flex; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; width: auto; margin: 0; padding: 6px max(16px, 4vw) 18px; gap: 0; background: #0E1E30; border-bottom: 1px solid rgba(255, 255, 255, .1); box-shadow: 0 24px 40px -16px rgba(0, 0, 0, .6); overflow: visible; max-height: calc(100vh - 60px); max-height: calc(100svh - 60px); overflow-y: auto; animation: mm-in .18s ease-out; }
+  /* Le panneau occupe toute la hauteur restante. Avant, il s'arrêtait à la hauteur
+     de son contenu et la page apparaissait dessous, à demi effacée : c'est ce qui
+     donnait l'impression d'un menu posé de travers. */
+  .top.mm-open .onglets { display: flex; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; width: auto; margin: 0; padding: 10px max(18px, 4.5vw) 28px; gap: 0; background: #0E1E30; border-bottom: 0; box-shadow: none; overflow: visible; min-height: calc(100vh - 60px); min-height: calc(100svh - 60px); max-height: calc(100svh - 60px); overflow-y: auto; -webkit-overflow-scrolling: touch; animation: mm-in .18s ease-out; }
   .top.mm-open .onglets a { padding: 15px 2px; font-size: 16.5px; color: #F2F4F7; border-bottom: 1px solid rgba(255, 255, 255, .08); border-radius: 0; }
   .top.mm-open .onglets a[aria-current="page"] { color: #fff; font-weight: 700; }
   .top.mm-open .onglets a[aria-current="page"]::after { left: auto; right: 2px; top: 50%; bottom: auto; width: 8px; height: 8px; border-radius: 50%; transform: translateY(-50%); }
-  .top.mm-open .onglets .mm-cta { display: flex; justify-content: center; margin-top: 16px; padding: 14px; border: 0; border-radius: 8px; background: #C2501C; color: #fff; font-weight: 700; }
+  /* Le contact se range en bas du panneau plutôt que collé sous la navigation :
+     il reste accessible au pouce sans être l'élément le plus lourd de l'écran. */
+  .top.mm-open .onglets .mm-cta { display: flex; justify-content: center; margin-top: auto; padding: 16px; border: 0; border-radius: 8px; background: #C2501C; color: #fff; font-weight: 600; font-size: 16px; }
 }
 @keyframes mm-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
 
@@ -113,3 +118,10 @@ body.a-barre .pied, body.a-barre .site-footer, body.a-barre .site-foot { padding
 @media (min-width: 701px) and (prefers-reduced-motion: reduce) { .barre-demo { transition: none; } }
 /* En-tête des pages intérieures : le bouton Menu reste à droite, même sans bouton de langue */
 @media (max-width: 1040px) { .top .mm-btn { margin-left: auto; } .top .langue ~ .mm-btn { margin-left: 0; } }
+
+/* Une note de source tient sur une ligne au large, sur trois au téléphone :
+   centrée, elle fait un bloc en escalier. Au fer à gauche elle redevient une
+   note de bas de section. */
+@media (max-width: 700px) {
+  .src-note { text-align: left; }
+}

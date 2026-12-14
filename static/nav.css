@@ -43,10 +43,13 @@
 /* Garde-fou : aucune liste ne dépasse la fenêtre, même si un libellé s'allonge. */
 .nav-liste { max-width: calc(100vw - 24px); box-sizing: border-box; }
 @media (max-width: 1240px) { .nav-liste a { white-space: normal; } }
+/* Téléphone : les liens d'un métier sont une liste simple, pas une grille de pavés.
+   Un pavé bordé par lien donnait des hauteurs inégales et un orphelin en fin de grille. */
 @media (max-width: 1040px) {
-  .top.mm-open .onglets .nav-liste.nav-metiers, .haut.has-menu.open > .haut-nav .nav-liste.nav-metiers { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 4px 0 10px; }
-  .top.mm-open .onglets .nav-metiers a, .haut.has-menu.open > .haut-nav .nav-metiers a { display: flex; align-items: center; min-height: 46px; padding: 8px 12px !important; font-size: 14.5px !important; line-height: 1.25; white-space: normal; border: 1px solid rgba(255, 255, 255, .1) !important; border-radius: 10px !important; background: rgba(255, 255, 255, .03); }
-  .top.mm-open .onglets .nav-metiers a[aria-current="page"], .haut.has-menu.open > .haut-nav .nav-metiers a[aria-current="page"] { border-color: rgba(224, 108, 52, .6) !important; background: rgba(224, 108, 52, .1); }
+  .top.mm-open .onglets .nav-liste.nav-metiers, .haut.has-menu.open > .haut-nav .nav-liste.nav-metiers { display: block; padding: 2px 0 14px; }
+  .top.mm-open .onglets .nav-metiers a, .haut.has-menu.open > .haut-nav .nav-metiers a { display: flex; align-items: center; min-height: 48px; padding: 11px 0 11px 16px !important; font-size: 16px !important; line-height: 1.3; white-space: normal; color: #C3CDD8; border: 0 !important; border-left: 2px solid rgba(255, 255, 255, .1) !important; border-radius: 0 !important; background: none; }
+  .top.mm-open .onglets .nav-metiers a[aria-current="page"], .haut.has-menu.open > .haut-nav .nav-metiers a[aria-current="page"] { color: #fff; border-left-color: #E06C34 !important; background: none; }
+  .top.mm-open .onglets .nav-metiers a[aria-current="page"]::before,
   .top.mm-open .onglets .nav-metiers a[aria-current="page"]::after { display: none !important; }
   .top.mm-open .onglets .nav-metier .nav-sous, .haut.has-menu.open > .haut-nav .nav-metier .nav-sous { padding-top: 16px; color: #fff; font-size: 13px; }
 }
@@ -72,9 +75,9 @@ header.top { border-bottom: 0 !important; }
   .top.mm-open .onglets .nav-metier > .nav-sous,
   .haut.has-menu.open > .haut-nav .nav-metier > .nav-sous {
     display: flex; align-items: center; justify-content: flex-start;
-    min-height: 50px; padding: 12px 2px !important; font-size: 15px !important;
+    min-height: 58px; padding: 15px 2px !important; font-size: 17px !important;
     pointer-events: auto; cursor: pointer;
-    font-weight: 600 !important; letter-spacing: .02em !important; text-transform: none !important;
+    font-weight: 600 !important; letter-spacing: .01em !important; text-transform: none !important;
     color: #fff !important; border-bottom: 1px solid rgba(255, 255, 255, .09);
   }
   .top.mm-open .onglets .nav-metier > .nav-sous .nav-fl,
@@ -89,12 +92,8 @@ header.top { border-bottom: 0 !important; }
   }
   .top.mm-open .onglets .nav-metier.ouvert > .nav-sous,
   .haut.has-menu.open > .haut-nav .nav-metier.ouvert > .nav-sous { border-bottom-color: transparent; }
-  /* le métier de la page en cours se repère au liseré orange */
-  .top.mm-open .onglets .nav-metier.actif > .nav-sous::before,
-  .haut.has-menu.open > .haut-nav .nav-metier.actif > .nav-sous::before {
-    content: ""; width: 7px; height: 7px; margin-right: 10px; border-radius: 50%;
-    background: var(--signal, #E06C34); flex: none;
-  }
+  /* La page en cours se repère déjà au liseré orange de son lien : pas de pastille
+     en plus sur l'intitulé du métier, qui faisait deux marqueurs pour une information. */
 }
 
 /* thème (CMR, Toxiques, Risques naturels) au-dessus du lien */
@@ -136,3 +135,16 @@ a.langue svg { display: block; border-radius: 2px; flex: none; }
   a.marque { padding: 12px 0; margin: -12px 0; }
   .crumbs a, .ariane a, nav[aria-label="Fil d'Ariane"] a { padding: 11px 3px; margin: -11px -3px; }
 }
+
+
+/* Pastille RGPD du pied. Reprise ici parce que la plupart des pages ne chargent
+   pas barre.css : la mise en forme passait par un style en ligne, que la
+   politique de sécurité du contenu (style-src 'self') bloque. */
+.pied-rgpd { display: inline-flex; align-items: center; gap: 10px; margin-top: 18px;
+  padding: 8px 13px 8px 11px; border: 1px solid rgba(217,113,60,.45);
+  border-radius: 9px; text-decoration: none; max-width: max-content; }
+.pied-rgpd svg { flex: none; }
+.pied-rgpd span { font: 600 11.5px/1.35 var(--sans, system-ui); color: #A1A1AA; }
+.pied-rgpd strong { display: block; color: #E8EFF4; font-size: 11px;
+  letter-spacing: .16em; font-weight: 700; }
+.pied-rgpd:hover { border-color: rgba(217,113,60,.85); text-decoration: none; }
