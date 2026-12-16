@@ -275,27 +275,35 @@
   .clair{background:var(--os);color:var(--encre);
          padding-block:clamp(50px,6.4vw,82px) clamp(34px,4.6vw,60px)}
   .entete{display:grid;grid-template-columns:1fr;gap:18px}
+  /* La phrase de droite se cale sur la ligne de base du titre plutot que sur
+     sa premiere ligne : alignee en haut, elle flottait au-dessus de rien. */
   @media (min-width:900px){
-    .entete{grid-template-columns:1.15fr 1fr;gap:clamp(40px,5vw,76px);align-items:baseline}
+    .entete{grid-template-columns:1.2fr 1fr;gap:clamp(40px,5vw,76px);align-items:end}
+    .intro{padding-bottom:4px}
   }
   .clair h2{font-family:var(--tight);font-size:clamp(28px,3.6vw,46px);line-height:1.04;
             letter-spacing:-.03em;font-weight:700;max-width:17ch}
-  .intro{max-width:54ch;font-size:clamp(15.5px,1.2vw,17px);line-height:1.62;
-         color:#454B54}
+  .intro{max-width:40ch;font-size:clamp(16px,1.35vw,19px);line-height:1.55;
+         color:#454B54;border-left:2px solid var(--orange);padding-left:16px}
   .intro strong{color:var(--encre);font-weight:600}
 
   /* Chaque colonne est un lien : un fond au survol rend la zone cliquable
      evidente, et les marges negatives gardent le texte aligne sur le titre. */
-  .espaces{display:grid;grid-template-columns:1fr;
-           margin-top:clamp(30px,3.6vw,46px)}
-  .espace{text-decoration:none;color:inherit;display:flex;flex-direction:column;
-          min-width:0;padding:20px 18px 22px;margin-inline:-18px;
-          transition:background .18s}
-  .espace:hover{background:rgba(10,12,15,.055)}
+  .espaces{display:grid;grid-template-columns:1fr;gap:12px;
+           margin-top:clamp(34px,4vw,50px)}
+  .espace{position:relative;text-decoration:none;color:inherit;
+          display:flex;flex-direction:column;min-width:0;
+          background:#fff;border:1px solid rgba(10,12,15,.11);
+          padding:24px 22px 22px;margin-inline:0;
+          transition:border-color .18s,transform .18s}
+  .espace:hover{border-color:rgba(10,12,15,.3);transform:translateY(-2px)}
+  /* Une carte est mise en avant par defaut : le visiteur voit ou commencer. */
+  .espace[data-actif]{border-color:var(--orange)}
+  .espace[data-actif]::before{content:"";position:absolute;left:-1px;right:-1px;top:-1px;
+                              height:3px;background:var(--orange)}
   @media (min-width:900px){
-    .espaces{grid-template-columns:repeat(3,1fr);gap:0 clamp(18px,2.2vw,34px);
-             margin-inline:-24px}
-    .espace{padding:24px;margin-inline:0}
+    .espaces{grid-template-columns:repeat(3,1fr);gap:clamp(14px,1.6vw,22px)}
+    .espace{padding:28px 26px 26px}
   }
   .espace h3{font-family:var(--tight);font-size:clamp(22px,2.1vw,27px);line-height:1.1;
              letter-spacing:-.02em;font-weight:700;transition:color .15s}
@@ -544,7 +552,6 @@
              overscroll-behavior-x:contain;scrollbar-width:none}
     .espaces::-webkit-scrollbar{display:none}
     .espace{flex:0 0 78vw;scroll-snap-align:start;margin-inline:0;
-            background:#fff;border:1px solid rgba(10,12,15,.10);
             padding:22px 20px 20px}
     .espace p{max-width:none;margin-top:10px}
     .espace .aller{padding-top:24px}
@@ -642,7 +649,7 @@
     </div>
 
     <div class="espaces">
-      <a class="espace" href="/en/firefighters/">
+      <a class="espace" data-actif href="/en/firefighters/">
         <h3>Firefighters</h3>
         <p>Who was exposed, to what, for how long — after every callout, with no manual entry.</p>
         <span class="aller">Go to the firefighters area</span>
