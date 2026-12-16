@@ -348,23 +348,23 @@
   .ruban:hover{animation-play-state:paused}
   @keyframes glisse{from{transform:translateX(0)}to{transform:translateX(-50%)}}
   .orgs{list-style:none;display:flex}
-  .orgs li{flex:0 0 clamp(216px,23vw,290px);position:relative;
-           padding:15px 44px 0 0}
-  .orgs li::before{content:"";position:absolute;top:0;left:0;height:3px;width:30px;
+  .orgs li{flex:0 0 auto;position:relative;text-align:center;
+           padding:16px clamp(28px,3.2vw,56px) 0}
+  .orgs li::before{content:"";position:absolute;top:0;left:50%;
+                   transform:translateX(-50%);height:3px;width:28px;
                    background:var(--orange)}
   @media (prefers-reduced-motion:reduce){
     .bandeau{overflow-x:auto;scrollbar-width:none}
     .ruban{animation:none}
     .orgs:last-child{display:none}   /* le double ne sert qu'a la boucle */
   }
-  .orgs b{display:block;font:700 clamp(19px,1.7vw,22px)/1.2 var(--tight);
-          letter-spacing:-.015em}
-  /* Activite et pays sur deux lignes : un seul bloc laissait un point median
-     orphelin en fin de ligne des que la colonne se resserrait. */
-  .orgs span{display:block;margin-top:7px;font:400 13.5px/1.45 var(--sans);
-             color:var(--texte-2)}
-  .orgs em{display:block;margin-top:3px;font:400 13px/1.4 var(--sans);
-           font-style:normal;color:var(--texte-3)}
+  /* Chaque organisme tient sur deux lignes centrees : le nom, puis pays et
+     activite ensemble. En trois lignes au fer a gauche, le bandeau etait deux
+     fois plus haut que necessaire et se lisait en colonnes. */
+  .orgs b{display:block;font:700 clamp(19px,1.8vw,24px)/1.2 var(--tight);
+          letter-spacing:-.015em;white-space:nowrap}
+  .orgs span{display:block;margin-top:8px;font:400 13.5px/1.45 var(--sans);
+             color:var(--texte-3);white-space:nowrap}
   .legende{margin-top:clamp(26px,3vw,38px);font-size:13.5px;color:var(--texte-3)}
 
   /* ====== CONTACT ====== */
@@ -566,8 +566,10 @@
 
     /* Bandeau plus serre et un peu plus vif sur telephone. Fondu elargi :
        a 7 % il ne faisait que 27 px et les noms avaient l'air tranches. */
-    .ruban{animation-duration:34s}
-    .orgs li{flex:0 0 204px;padding-right:34px}
+    .ruban{animation-duration:30s}
+    .orgs li{padding-inline:26px}
+    .orgs b{font-size:19px}
+    .orgs span{font-size:12.5px}
     .bandeau{-webkit-mask-image:linear-gradient(90deg,transparent,#000 13%,#000 87%,transparent);
              mask-image:linear-gradient(90deg,transparent,#000 13%,#000 87%,transparent)}
 
@@ -681,20 +683,20 @@
   <div class="bandeau">
     <div class="ruban">
       <ul class="orgs">
-      <li><b>SDIS 77</b><span>Fire and rescue</span><em>France</em></li>
-      <li><b>Dräger</b><span>Safety and decontamination</span><em>Germany</em></li>
-      <li><b>Airbus</b><span>Industry</span><em>Germany</em></li>
-      <li><b>INSA Lyon</b><span>Engineering</span><em>France</em></li>
-      <li><b>SDIS 66</b><span>Fire and rescue</span><em>France</em></li>
-      <li><b>KAIST</b><span>Academic research</span><em>South Korea</em></li>
+      <li><b>SDIS 77</b><span>France · Fire and rescue</span></li>
+      <li><b>Dräger</b><span>Germany · Safety and decontamination</span></li>
+      <li><b>Airbus</b><span>Germany · Industry</span></li>
+      <li><b>INSA Lyon</b><span>France · Engineering</span></li>
+      <li><b>SDIS 66</b><span>France · Fire and rescue</span></li>
+      <li><b>KAIST</b><span>South Korea · Academic research</span></li>
       </ul>
       <ul class="orgs" aria-hidden="true">
-      <li><b>SDIS 77</b><span>Fire and rescue</span><em>France</em></li>
-      <li><b>Dräger</b><span>Safety and decontamination</span><em>Germany</em></li>
-      <li><b>Airbus</b><span>Industry</span><em>Germany</em></li>
-      <li><b>INSA Lyon</b><span>Engineering</span><em>France</em></li>
-      <li><b>SDIS 66</b><span>Fire and rescue</span><em>France</em></li>
-      <li><b>KAIST</b><span>Academic research</span><em>South Korea</em></li>
+      <li><b>SDIS 77</b><span>France · Fire and rescue</span></li>
+      <li><b>Dräger</b><span>Germany · Safety and decontamination</span></li>
+      <li><b>Airbus</b><span>Germany · Industry</span></li>
+      <li><b>INSA Lyon</b><span>France · Engineering</span></li>
+      <li><b>SDIS 66</b><span>France · Fire and rescue</span></li>
+      <li><b>KAIST</b><span>South Korea · Academic research</span></li>
       </ul>
     </div>
   </div>
