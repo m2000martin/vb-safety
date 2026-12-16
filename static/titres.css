@@ -1,0 +1,45 @@
+/* ====== ÉCHELLE DES TITRES ======
+   Une seule echelle pour tout le site. Les pages avaient sept tailles de h1
+   (44 a 76 px) et treize de h2 (11 a 60 px) : chaque page avait ete reglee
+   pour elle-meme, et l'ensemble ne tenait plus.
+
+   Trois rangs, et c'est tout :
+     h1  titre de page          32 -> 68 px
+     h2  titre de section       25 -> 42 px
+     h3  titre de bloc          19 -> 23 px
+
+   Les intitules de 11 a 13 px (surtitres, colonnes du pied) ne sont pas des
+   titres mais des etiquettes : ils gardent leur taille, plus bas. */
+
+h1{
+  font-size:clamp(32px,5.2vw,68px) !important;
+  line-height:1.05;
+  letter-spacing:-.03em;
+}
+h2{
+  font-size:clamp(25px,3.3vw,42px) !important;
+  line-height:1.1;
+  letter-spacing:-.025em;
+}
+h3{
+  font-size:clamp(19px,1.7vw,23px) !important;
+  line-height:1.2;
+  letter-spacing:-.015em;
+}
+
+/* Seule exception : le titre barre de la page d'accueil, dont la taille est
+   calee pour tenir sur exactement trois lignes a toutes les largeurs. */
+.hero .titre{font-size:clamp(26px,7.4vw,68px) !important;line-height:1.03}
+
+/* Étiquettes : un h2 n'est pas forcement un titre de section. */
+h2.kicker,
+.pied-col h2,
+.pied-h,
+.footer-h,
+.foot-h,
+.foot-col h2,
+.footer-col h2{
+  font-size:12.5px !important;
+  line-height:1.3 !important;
+  letter-spacing:.06em !important;
+}
