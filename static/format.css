@@ -168,3 +168,20 @@ h2{letter-spacing:-.025em}
     margin-top:14px;color:var(--texte-3) !important;
   }
 }
+
+/* ====== CENTRAGE ======
+   Les pages de section suivent l'accueil : titres, chapeaux et blocs de
+   lecture centres. Les champs de saisie, les tableaux et les colonnes de
+   liens restent au fer a gauche, ou le centrage nuit a la lecture. */
+.hero .wrap > div,.sec-tete,.chapeau,.kicker,
+.final .bande,.final .bande > div,
+.sec > .wrap > h2,.sec > .wrap > h2.kicker{
+  text-align:center !important;
+}
+.hero .wrap > div > *,.sec-tete > *{margin-inline:auto}
+.cta{justify-content:center}
+.ariane{justify-content:center;text-align:center}
+
+/* Ce qui ne se centre pas. */
+form,form label,table,.tableau,.faq,.textes,
+.pied-col,.foot-col,.bas-pied,.legal{text-align:left !important}

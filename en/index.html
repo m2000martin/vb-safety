@@ -579,6 +579,38 @@
 
     .contact{scroll-margin-top:72px}
   }
+
+  /* ====== CENTRAGE ======
+     Demande de Martin : tout le contenu de lecture est centre. Les champs de
+     saisie et les colonnes de liens du pied restent au fer a gauche, un
+     formulaire centre ne se remplit pas et une colonne de liens centree ne se
+     balaye pas. */
+  .hero .dedans{text-align:center}
+  .titre span{display:block}
+  .filet{margin-inline:auto}
+  .sous{margin-inline:auto}
+  .actions{justify-content:center}
+  .quoi .dedans{justify-content:center;text-align:center}
+
+  .entete{justify-items:center;text-align:center}
+  .clair h2{max-width:none}
+  .intro{border-left:0;border-top:2px solid var(--orange);
+         padding-left:0;padding-top:12px;margin-inline:auto;
+         max-width:76ch}
+
+  .espace{text-align:center;align-items:center}
+  .espace p{max-width:32ch}
+
+  .parcours h2{margin-inline:auto;text-align:center;max-width:26ch}
+  .legende{text-align:center;margin-inline:auto;max-width:54ch}
+
+  .contact .cg > div{text-align:center}
+  .contact .direct{justify-items:center}
+  .amorce{margin-inline:auto}
+  /* Le formulaire garde ses etiquettes a gauche de leurs champs. */
+  .cf,.cf label,.cf .rgpd,.cf-msg{text-align:left}
+  .cf .pied-form{justify-content:center}
+  .jalons{text-align:center}
 </style>
 </head>
 <body>
