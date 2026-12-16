@@ -187,8 +187,11 @@
   .l3{color:var(--orange)}
   .filet{width:clamp(70px,8vw,112px);height:7px;background:var(--orange);
          margin-top:clamp(22px,2.6vw,32px)}
-  .sous{font-size:clamp(16px,1.2vw,17.5px);line-height:1.55;color:var(--texte-2);
-        max-width:56ch;margin-top:clamp(20px,2.2vw,26px)}
+  /* La phrase tient sous le titre sur deux lignes larges : a 56 caracteres
+     elle formait une colonne etroite a cote d'un titre deux fois plus large,
+     et c'est ce desequilibre qui donnait l'impression d'une page mal calee. */
+  .sous{font-size:clamp(16px,1.35vw,19px);line-height:1.5;color:var(--texte-2);
+        max-width:72ch;margin-top:clamp(20px,2.2vw,26px)}
   .actions{display:flex;gap:12px;margin-top:clamp(24px,2.6vw,30px);flex-wrap:wrap}
   .btn{font:600 15.5px/1 var(--sans);padding:17px 28px;text-decoration:none;
        background:var(--orange);color:#fff;display:inline-flex;align-items:center;
