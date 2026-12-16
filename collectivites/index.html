@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0E1E30">
+<meta name="theme-color" content="#0B0C0D">
 <title>Risques naturels de la commune : débroussaillement, tempête, signalements · VB Safety</title>
 <meta name="description" content="VB OLD : constat du débroussaillement maison par maison à partir des données LiDAR de l'IGN, préparation des courriers, cellule de crise communale avec signalements des habitants et main courante.">
 <link rel="canonical" href="https://vb-safety.com/collectivites/">
@@ -22,14 +22,14 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/static/fonts/inter-tight-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/static/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/static/fonts.css?v=2">
-<link rel="stylesheet" href="/static/secteurs.css?v=22">
-<link rel="stylesheet" href="/static/mobile.css?v=14">
-<link rel="stylesheet" href="/static/nav.css?v=21">
-<link rel="stylesheet" href="/static/fond.css?v=4">
-<link rel="stylesheet" href="/static/serpentin.css?v=3">
+<link rel="stylesheet" href="/static/fonts.css?v=3">
+<link rel="stylesheet" href="/static/secteurs.css?v=30">
+<link rel="stylesheet" href="/static/mobile.css?v=30">
+<link rel="stylesheet" href="/static/nav.css?v=30">
+<link rel="stylesheet" href="/static/fond.css?v=30">
+<link rel="stylesheet" href="/static/serpentin.css?v=30">
 <style>
-:root{--c-line:rgba(255,255,255,.09);--c-or:#E06C34;--c-or2:#F29A63;--c-card2:#0C1B2C}
+:root{--c-line:rgba(255,255,255,.09);--c-or:#E8590C;--c-or2:#F29A63;--c-card2:#0C1B2C}
 main{overflow-x:clip}
 .c-sec{padding:clamp(56px,7vw,96px) 0}
 
@@ -40,11 +40,11 @@ main{overflow-x:clip}
 .c-lien{color:var(--doux);text-decoration:none;font-weight:600;font-size:15px}.c-lien:hover{color:#fff}
 .c-note{margin:12px 0 0;color:var(--faible);font-size:13.5px}
 .c-hero{position:relative;min-height:calc(100svh - 72px);display:flex;flex-direction:column;justify-content:center;overflow:hidden}
-.c-hero::before{content:"";position:absolute;left:50%;top:45%;width:min(900px,120vw);height:min(900px,120vw);transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(224,108,52,.12),transparent 70%);pointer-events:none}
+.c-hero::before{content:"";position:absolute;left:50%;top:45%;width:min(900px,120vw);height:min(900px,120vw);transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(232, 89, 12,.12),transparent 70%);pointer-events:none}
 .c-hero-in{position:relative;text-align:center;display:flex;flex-direction:column;align-items:center;padding-bottom:60px}
 .c-hero h1{font-size:clamp(34px,5.4vw,72px);line-height:1.04;letter-spacing:-.045em;margin:18px 0 0;max-width:18ch}
 .c-hero .hl{display:block;overflow:hidden;padding-bottom:.08em}
-.c-gris{color:#9AA3AF}.c-gris em{font-style:normal;color:#fff;white-space:nowrap}
+.c-gris{color:#878F99}.c-gris em{font-style:normal;color:#fff;white-space:nowrap}
 .c-trait{width:44px;height:2px;background:var(--c-or);margin:28px auto 0}
 .c-sous{margin:22px auto 0;max-width:58ch;color:var(--doux);font-size:clamp(15.5px,1.45vw,18.5px);line-height:1.5}.c-sous b{color:#fff;font-weight:600}
 .c-tags{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 10px;margin:22px 0 0;padding:0}
@@ -63,11 +63,11 @@ main{overflow-x:clip}
 @media (prefers-reduced-motion:reduce){.hx,.hl>.hx{animation:none;opacity:1;transform:none}.c-cue i{animation:none}}
 .vw-teaser{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:center;width:100%;text-align:left;margin-top:14px;padding:12px;border:1px solid #E3E7EB;border-radius:10px;background:#F7F9FA;cursor:pointer;font:400 13px/1.4 var(--sans);color:#1C2733;transition:border-color .2s,background .2s}
 .vw-teaser:hover{border-color:#1C2733;background:#fff}
-.vw-teaser b{display:block;font-size:14.5px}.vw-teaser span span{display:block;color:#56636F;margin-top:2px}.vw-teaser em{display:block;font-style:normal;font-weight:700;color:#C4521C;margin-top:6px}
+.vw-teaser b{display:block;font-size:14.5px}.vw-teaser span span{display:block;color:#56636F;margin-top:2px}.vw-teaser em{display:block;font-style:normal;font-weight:700;color:#C2470A;margin-top:6px}
 .vw-mini{display:flex;flex-direction:column;gap:4px;width:64px;height:84px;padding:8px 7px;background:#fff;border:1px solid #D5DBE1;border-radius:4px;box-shadow:0 4px 10px rgba(0,0,0,.08)}
 .vw-mini i{display:block;height:3px;border-radius:2px;background:#C9D0D7}.vw-mini i:nth-child(2){width:70%}.vw-mini i.img{height:22px;background:linear-gradient(135deg,#8FA86A,#6F8C55);border-radius:2px}.vw-mini i.s{width:40%;margin-left:auto;margin-top:auto}
-.vw-teaser.new{border-color:#E06C34;animation:tz 1.6s ease-in-out 3}
-@keyframes tz{0%,100%{box-shadow:0 0 0 0 rgba(224,108,52,0)}50%{box-shadow:0 0 0 5px rgba(224,108,52,.22)}}
+.vw-teaser.new{border-color:#E8590C;animation:tz 1.6s ease-in-out 3}
+@keyframes tz{0%,100%{box-shadow:0 0 0 0 rgba(232, 89, 12,0)}50%{box-shadow:0 0 0 5px rgba(232, 89, 12,.22)}}
 @media (prefers-reduced-motion:reduce){.vw-teaser.new{animation:none}}
 .pin{height:200vh;padding:0!important}
 #signalements{padding-top:clamp(24px,3vw,40px)}
@@ -75,7 +75,7 @@ main{overflow-x:clip}
 .pin-in>.wrap{width:100%}
 .pin .c-h2{font-size:clamp(28px,4vw,52px);max-width:none}
 @media (min-width:901px){.st{margin-top:56px;gap:40px}.st h3{font-size:24px}.st p{font-size:16.5px}}
-.st>li{opacity:var(--t,0);transform:translateY(calc((1 - var(--t,0)) * 40px));position:relative;border-top-color:rgba(224,108,52,.15)!important;transition:opacity .2s linear,transform .2s linear}
+.st>li{opacity:var(--t,0);transform:translateY(calc((1 - var(--t,0)) * 40px));position:relative;border-top-color:rgba(232, 89, 12,.15)!important;transition:opacity .2s linear,transform .2s linear}
 .st>li::after{content:"";position:absolute;left:0;top:-2px;height:2px;width:calc(var(--t,0) * 100%);background:var(--c-or)}
 @media (max-width:900px){.c-steps.st{display:grid;grid-template-columns:1fr;gap:22px;overflow:visible;margin-right:0;padding-right:0}.c-steps.st li{flex:none;background:none;border:0;border-top:2px solid;border-radius:0;padding:14px 0 0}.pin{height:220vh}}
 @media (prefers-reduced-motion:reduce){.pin{height:auto;padding:clamp(56px,7vw,96px) 0!important}.pin-in{position:static;height:auto;padding-top:0}.st>li{opacity:1;transform:none}.st>li::after{width:100%}}
@@ -85,26 +85,26 @@ main{overflow-x:clip}
 .vw-guide li{display:flex;align-items:center;gap:8px}
 .vw-guide li b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1.5px solid #56636F;font-size:12px;color:#AEB8C2}
 .vw-guide li.cur{color:#fff;font-weight:700}
-.vw-guide li.cur b{background:#E06C34;border-color:#E06C34;color:#fff;animation:gp 1.4s ease-in-out infinite}
+.vw-guide li.cur b{background:#E8590C;border-color:#E8590C;color:#fff;animation:gp 1.4s ease-in-out infinite}
 .vw-guide li.ok b{background:#2E9E4F;border-color:#2E9E4F;color:#fff;font-size:0}.vw-guide li.ok b::before{content:"✓";font-size:13px}
 .vw-guide li+li::before{content:"→";color:#56636F;margin-right:10px}
 .vw-guide a{margin-left:auto;color:#F29A63;font-weight:700;text-decoration:none}.vw-guide a:hover{color:#fff}
-@keyframes gp{0%,100%{box-shadow:0 0 0 0 rgba(224,108,52,.6)}50%{box-shadow:0 0 0 6px rgba(224,108,52,0)}}
-.vw-teaser.new{background:#C4521C;border-color:#C4521C;color:#fff}
+@keyframes gp{0%,100%{box-shadow:0 0 0 0 rgba(232, 89, 12,.6)}50%{box-shadow:0 0 0 6px rgba(232, 89, 12,0)}}
+.vw-teaser.new{background:#C2470A;border-color:#C2470A;color:#fff}
 .vw-teaser.new span span{color:rgba(255,255,255,.85)}.vw-teaser.new em{color:#fff}
-.vw-teaser.new:hover{background:#D25E26}
+.vw-teaser.new:hover{background:#E8590C}
 @media (max-width:560px){.vw-guide{font-size:12px;gap:6px 10px;padding:9px 10px}.vw-guide li+li::before{margin-right:4px}.vw-guide a{margin-left:0;width:100%}.vw-syn{display:none}}
 @media (prefers-reduced-motion:reduce){.vw-guide li.cur b{animation:none}}
-.c-final2{position:relative;overflow:hidden;text-align:center;border:1px solid rgba(224,108,52,.3);border-radius:20px;padding:clamp(40px,6vw,80px) clamp(20px,4vw,48px);background:linear-gradient(180deg,rgba(12,27,44,.82),rgba(12,27,44,.95)),url(/collectivites/img/village.jpg) center/cover}
-.c-final2::before{content:"";position:absolute;left:50%;top:0;width:70%;height:100%;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(224,108,52,.18),transparent);pointer-events:none}
+.c-final2{position:relative;overflow:hidden;text-align:center;border:1px solid rgba(232, 89, 12,.3);border-radius:20px;padding:clamp(40px,6vw,80px) clamp(20px,4vw,48px);background:linear-gradient(180deg,rgba(12,27,44,.82),rgba(12,27,44,.95)),url(/collectivites/img/village.jpg) center/cover}
+.c-final2::before{content:"";position:absolute;left:50%;top:0;width:70%;height:100%;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(232, 89, 12,.18),transparent);pointer-events:none}
 .c-final2>*{position:relative}
 .c-final2 h2{font-size:clamp(30px,4.2vw,54px);line-height:1.05;letter-spacing:-.04em;margin:12px auto 0;max-width:16ch}
-.c-final2 h2 span{color:#9AA3AF}
+.c-final2 h2 span{color:#878F99}
 .c-final2 p{color:var(--doux);max-width:46ch;margin:16px auto 0;font-size:clamp(15.5px,1.4vw,18px)}
 .cf2{display:flex;gap:10px;max-width:560px;margin:28px auto 0;padding:6px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:12px}
 .cf2 input{flex:1;min-width:0;background:transparent;border:0;color:#fff;font:500 16px var(--sans);padding:0 12px;outline:none}
 .cf2 input::placeholder{color:#8E9AA6}
-.cf2:focus-within{border-color:#E06C34}
+.cf2:focus-within{border-color:#E8590C}
 .cf2 .btn{min-height:48px;white-space:nowrap}
 .c-final2 .c-lien{display:inline-block;margin-top:16px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -138,14 +138,14 @@ main{overflow-x:clip}
 .vw-b{border:1px solid #D5DBE1;background:#fff;color:#1C2733;border-radius:8px;padding:10px;font:600 13.5px var(--sans);cursor:pointer}
 .vw-b.p{background:#1C2733;border-color:#1C2733;color:#fff}
 .vw-empty{margin:14px 0 0;color:#56636F;font-size:14px}.vw-empty b{display:block;font-size:16px;color:#1C2733;margin-bottom:4px}
-.vw-sum{display:grid;gap:7px;margin-top:14px}.vw-sum div{display:flex;justify-content:space-between;padding:9px 12px;border-radius:8px;background:#F4F6F8;font-size:13.5px}
+.vw-sum{display:grid;gap:7px;margin-top:14px}.vw-sum div{display:flex;justify-content:space-between;padding:9px 12px;border-radius:8px;background:#F2EFEA;font-size:13.5px}
 .vw-toast{margin-top:10px;padding:9px 12px;border-radius:8px;background:#E7F5EE;color:#1E6B47;font-size:13px}
-.vw-modal{position:absolute;inset:0;background:rgba(14,30,48,.55);display:grid;place-items:center;z-index:5;padding:14px}
+.vw-modal{position:absolute;inset:0;background:rgba(11, 12, 13,.55);display:grid;place-items:center;z-index:5;padding:14px}
 .vw-modal[hidden]{display:none}
 .vw-letter{position:relative;background:#fff;width:min(560px,100%);max-height:100%;overflow:auto;border-radius:10px;padding:26px 28px;font:400 13.5px/1.55 Georgia,serif;color:#222;box-shadow:0 30px 60px rgba(0,0,0,.35)}
 .vw-letter h4{font:700 14px/1.4 Georgia,serif;margin:12px 0 6px}.vw-letter ol{padding-left:18px;margin:6px 0}.vw-letter .hl{background:#FFF3B0;padding:0 3px}
 .vw-letter{width:min(720px,100%);padding:0;font:400 13.5px/1.55 Georgia,serif}
-.lt-ton{position:sticky;top:0;z-index:2;display:flex;gap:4px;padding:10px 44px 10px 14px;background:#F4F6F8;border-bottom:1px solid #E3E7EB;font-family:var(--sans)}
+.lt-ton{position:sticky;top:0;z-index:2;display:flex;gap:4px;padding:10px 44px 10px 14px;background:#F2EFEA;border-bottom:1px solid #E3E7EB;font-family:var(--sans)}
 .lt-ton button{border:1px solid #D5DBE1;background:#fff;border-radius:7px;padding:6px 11px;font:600 12.5px var(--sans);color:#1C2733;cursor:pointer}
 .lt-ton button.on{background:#1C2733;color:#fff;border-color:#1C2733}
 .lt-ton button:disabled{opacity:.5;cursor:not-allowed}.lt-ton small{font-weight:400}
@@ -182,7 +182,7 @@ main{overflow-x:clip}
 /* faq + final */
 .c-faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px)}
 .c-faq .faq{max-width:none}.c-faq .faq p{color:var(--doux)}
-.c-final{border:1px solid rgba(224,108,52,.35);border-radius:16px;padding:clamp(28px,4vw,52px);background:radial-gradient(120% 140% at 100% 0,rgba(224,108,52,.2),transparent 55%),var(--c-card2);display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+.c-final{border:1px solid rgba(232, 89, 12,.35);border-radius:16px;padding:clamp(28px,4vw,52px);background:radial-gradient(120% 140% at 100% 0,rgba(232, 89, 12,.2),transparent 55%),var(--c-card2);display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
 .c-final h2{font-size:clamp(24px,2.6vw,34px);line-height:1.1;letter-spacing:-.03em;max-width:20ch}
 .c-final .c-cta{margin:0}
 @media (max-width:900px){
@@ -220,7 +220,7 @@ main{overflow-x:clip}
 .sg-tabs{display:grid;gap:10px;align-content:center}
 .sg-tab{position:relative;text-align:left;background:transparent;border:1px solid var(--c-line);border-radius:12px;padding:16px 18px 16px;color:var(--doux);cursor:pointer;font:400 14.5px/1.45 var(--sans);transition:background .25s,border-color .25s}
 .sg-tab b{display:block;color:#fff;font-size:16.5px;margin-bottom:4px}
-.sg-tab.on{background:var(--c-card2);border-color:rgba(224,108,52,.5)}
+.sg-tab.on{background:var(--c-card2);border-color:rgba(232, 89, 12,.5)}
 .sg-bar{position:absolute;left:18px;right:18px;bottom:0;height:2px;background:transparent;overflow:hidden}
 .sg-bar i{display:block;height:100%;width:0;background:var(--c-or)}
 .sg-tab.on .sg-bar i{animation:sgfill var(--sgt,4.2s) linear forwards}
@@ -263,7 +263,7 @@ main{overflow-x:clip}
 .sg-chips span{border:1px solid #D5DBE1;border-radius:999px;padding:4px 8px;font-size:11.5px}
 .sg-chips .on{background:#1C2733;color:#fff;border-color:#1C2733}
 .sg-field{margin-top:10px;border:1px solid #D5DBE1;border-radius:8px;padding:8px;font-size:12px}
-.sg-send{position:relative;margin-top:12px;height:40px;border-radius:9px;background:#C4521C;color:#fff;font-weight:700;overflow:hidden}
+.sg-send{position:relative;margin-top:12px;height:40px;border-radius:9px;background:#C2470A;color:#fff;font-weight:700;overflow:hidden}
 .sg-send span{position:absolute;inset:0;display:grid;place-items:center;transition:opacity .3s}
 .sg-send .b{opacity:0;background:#2E9E4F}
 .sg-stage[data-s="0"].sent .sg-send .a{opacity:0}.sg-stage[data-s="0"].sent .sg-send .b{opacity:1}
@@ -280,7 +280,8 @@ main{overflow-x:clip}
 }
 @media (prefers-reduced-motion:reduce){.sg-tab.on .sg-bar i{animation:none;width:100%}.sg-pin,.sg-card,.sg-phone,.sg-log{transition:none}.sg-pulse{animation:none!important}}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Risques naturels de la commune : débroussaillement, tempête, signalements","description":"VB OLD : constat du débroussaillement maison par maison à partir des données LiDAR de l'IGN, préparation des courriers, cellule de crise communale avec signalements des habitants et main courante.","url":"https://vb-safety.com/collectivites/","inLanguage":"fr-FR","isPartOf":{"@id":"https://vb-safety.com/#site"},"publisher":{"@id":"https://vb-safety.com/#organisation"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://vb-safety.com/"},{"@type":"ListItem","position":2,"name":"Collectivités","item":"https://vb-safety.com/collectivites/"}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"fr-FR","mainEntity":[{"@type":"Question","name":"Le constat remplace-t-il une visite ?","acceptedAnswer":{"@type":"Answer","text":"Non. C'est une estimation établie à distance sur des images datées, sans valeur de procès-verbal. Elle indique où contrôler en priorité ; un agent vérifie sur place avant toute mise en demeure."}},{"@type":"Question","name":"Qui décide et qui envoie les courriers ?","acceptedAnswer":{"@type":"Answer","text":"La mairie. Le contrôle des obligations de débroussaillement relève du maire. L'outil prépare les courriers ; la mairie les valide, les signe et les envoie. Rien n'est envoyé automatiquement."}},{"@type":"Question","name":"Qui voit les données ?","acceptedAnswer":{"@type":"Answer","text":"Les constats maison par maison ne sont visibles que par la mairie. Aucun nom de propriétaire n'est traité par VB Safety ; pour les données de la commune, nous agissons comme sous-traitant au sens du RGPD. Conditions de service ."}},{"@type":"Question","name":"Que faut-il pour commencer ?","acceptedAnswer":{"@type":"Answer","text":"Rien à installer. Nous analysons la commune, la mairie consulte les résultats depuis un navigateur."}}]}</script></head>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Risques naturels de la commune : débroussaillement, tempête, signalements","description":"VB OLD : constat du débroussaillement maison par maison à partir des données LiDAR de l'IGN, préparation des courriers, cellule de crise communale avec signalements des habitants et main courante.","url":"https://vb-safety.com/collectivites/","inLanguage":"fr-FR","isPartOf":{"@id":"https://vb-safety.com/#site"},"publisher":{"@id":"https://vb-safety.com/#organisation"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://vb-safety.com/"},{"@type":"ListItem","position":2,"name":"Collectivités","item":"https://vb-safety.com/collectivites/"}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"fr-FR","mainEntity":[{"@type":"Question","name":"Le constat remplace-t-il une visite ?","acceptedAnswer":{"@type":"Answer","text":"Non. C'est une estimation établie à distance sur des images datées, sans valeur de procès-verbal. Elle indique où contrôler en priorité ; un agent vérifie sur place avant toute mise en demeure."}},{"@type":"Question","name":"Qui décide et qui envoie les courriers ?","acceptedAnswer":{"@type":"Answer","text":"La mairie. Le contrôle des obligations de débroussaillement relève du maire. L'outil prépare les courriers ; la mairie les valide, les signe et les envoie. Rien n'est envoyé automatiquement."}},{"@type":"Question","name":"Qui voit les données ?","acceptedAnswer":{"@type":"Answer","text":"Les constats maison par maison ne sont visibles que par la mairie. Aucun nom de propriétaire n'est traité par VB Safety ; pour les données de la commune, nous agissons comme sous-traitant au sens du RGPD. Conditions de service ."}},{"@type":"Question","name":"Que faut-il pour commencer ?","acceptedAnswer":{"@type":"Answer","text":"Rien à installer. Nous analysons la commune, la mairie consulte les résultats depuis un navigateur."}}]}</script><link rel="stylesheet" href="/static/format.css?v=5">
+</head>
 <body>
 <a class="evitement" href="#contenu">Aller au contenu</a>
 <header class="top">
@@ -407,7 +408,7 @@ main{overflow-x:clip}
 <footer class="pied">
   <div class="wrap">
     <div class="pied-grille">
-      <div><a class="marque" href="/"><svg viewBox="0 0 64 64" width="30" height="30" aria-hidden="true" focusable="false" style="margin-right:11px;flex:none;vertical-align:middle"><rect x="2.5" y="2.5" width="59" height="59" rx="12.5" fill="#16293F" stroke="#D9713C" stroke-width="3"/><text x="32" y="43" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif" font-weight="800" font-size="27" fill="#E8EFF4" text-anchor="middle" letter-spacing="-0.5">VB</text></svg>VB Safety</a><p>Rendre mesurable l'exposition aux risques : agents cancérogènes et risques naturels.</p><a href="/confidentialite/" class="pied-rgpd"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#D9713C" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2.8 20 6v6c0 5.2-3.4 8.6-8 10.2C7.4 20.6 4 17.2 4 12V6Z"/><path d="m8.9 12.1 2.2 2.2 4-4.4"/></svg><span><strong>RGPD</strong>Données hébergées dans l'UE</span></a></div>
+      <div><a class="marque" href="/"><svg viewBox="0 0 64 64" width="30" height="30" aria-hidden="true" focusable="false" style="margin-right:11px;flex:none;vertical-align:middle"><rect x="2.5" y="2.5" width="59" height="59" rx="12.5" fill="#141719" stroke="#E8590C" stroke-width="3"/><text x="32" y="43" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif" font-weight="800" font-size="27" fill="#F2EFEA" text-anchor="middle" letter-spacing="-0.5">VB</text></svg>VB Safety</a><p>Rendre mesurable l'exposition aux risques : agents cancérogènes et risques naturels.</p><a href="/confidentialite/" class="pied-rgpd"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#E8590C" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2.8 20 6v6c0 5.2-3.4 8.6-8 10.2C7.4 20.6 4 17.2 4 12V6Z"/><path d="m8.9 12.1 2.2 2.2 4-4.4"/></svg><span><strong>RGPD</strong>Données hébergées dans l'UE</span></a></div>
       <div><h2 class="pied-h">Sapeurs-pompiers</h2><ul><li><a href="/sapeurs-pompiers/">Présentation</a></li><li><a href="/cmr-pompier/">Suivi des expositions</a></li><li><a href="/cmr-pompier/module-epi.html">Suivi des EPI</a></li></ul></div>
       <div><h2 class="pied-h">Industrie</h2><ul><li><a href="/industrie/">Présentation</a></li><li><a href="/cmr-industrie/">Suivi des expositions CMR</a></li><li><a href="/cmr-industrie/outil/">Dossier de preuve CMR</a></li></ul></div>
       

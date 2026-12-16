@@ -8,8 +8,8 @@
   .top .wrap { flex-wrap: nowrap; gap: 10px; padding-top: 0; min-height: 60px; }
   .top .onglets, .top .ecrire { display: none; }
   .top .langue { margin-left: auto; }
-  .mm-btn { display: inline-flex; align-items: center; gap: 9px; min-height: 42px; padding: 0 14px; background: none; border: 1px solid rgba(255, 255, 255, .22); border-radius: 8px; color: #fff; font: 600 14px/1 Inter, -apple-system, "Segoe UI", sans-serif; cursor: pointer; }
-  .mm-ico, .mm-ico::before, .mm-ico::after { display: block; width: 16px; height: 2px; background: currentColor; border-radius: 1px; transition: transform .2s, background-color .2s; }
+  .mm-btn { display: inline-flex; align-items: center; gap: 9px; min-height: 42px; padding: 0 14px; background: none; border: 1px solid rgba(255, 255, 255, .22); border-radius:0; color: #fff; font: 600 14px/1 Inter, -apple-system, "Segoe UI", sans-serif; cursor: pointer; }
+  .mm-ico, .mm-ico::before, .mm-ico::after { display: block; width: 16px; height: 2px; background: currentColor; border-radius:0; transition: transform .2s, background-color .2s; }
   .mm-ico { position: relative; }
   .mm-ico::before, .mm-ico::after { content: ""; position: absolute; left: 0; }
   .mm-ico::before { top: -5px; } .mm-ico::after { top: 5px; }
@@ -19,25 +19,25 @@
   /* Le panneau occupe toute la hauteur restante. Avant, il s'arrêtait à la hauteur
      de son contenu et la page apparaissait dessous, à demi effacée : c'est ce qui
      donnait l'impression d'un menu posé de travers. */
-  .top.mm-open .onglets { display: flex; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; width: auto; margin: 0; padding: 10px max(18px, 4.5vw) 28px; gap: 0; background: #0E1E30; border-bottom: 0; box-shadow: none; overflow: visible; min-height: calc(100vh - 60px); min-height: calc(100svh - 60px); max-height: calc(100svh - 60px); overflow-y: auto; -webkit-overflow-scrolling: touch; animation: mm-in .18s ease-out; }
-  .top.mm-open .onglets a { padding: 15px 2px; font-size: 16.5px; color: #F2F4F7; border-bottom: 1px solid rgba(255, 255, 255, .08); border-radius: 0; }
+  .top.mm-open .onglets { display: flex; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; width: auto; margin: 0; padding: 10px max(18px, 4.5vw) 28px; gap: 0; background: #0B0C0D; border-bottom: 0; box-shadow: none; overflow: visible; min-height: calc(100vh - 60px); min-height: calc(100svh - 60px); max-height: calc(100svh - 60px); overflow-y: auto; -webkit-overflow-scrolling: touch; animation: mm-in .18s ease-out; }
+  .top.mm-open .onglets a { padding: 15px 2px; font-size: 16.5px; color: #F2F4F7; border-bottom: 1px solid rgba(255, 255, 255, .08); border-radius:0; }
   .top.mm-open .onglets a[aria-current="page"] { color: #fff; font-weight: 700; }
   .top.mm-open .onglets a[aria-current="page"]::after { left: auto; right: 2px; top: 50%; bottom: auto; width: 8px; height: 8px; border-radius: 50%; transform: translateY(-50%); }
   /* Le contact se range en bas du panneau plutôt que collé sous la navigation :
      il reste accessible au pouce sans être l'élément le plus lourd de l'écran. */
-  .top.mm-open .onglets .mm-cta { display: flex; justify-content: center; margin-top: auto; padding: 16px; border: 0; border-radius: 8px; background: #C2501C; color: #fff; font-weight: 600; font-size: 16px; }
+  .top.mm-open .onglets .mm-cta { display: flex; justify-content: center; margin-top: auto; padding: 16px; border: 0; border-radius:0; background: #C2470A; color: #fff; font-weight: 600; font-size: 16px; }
 }
 @keyframes mm-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
 
 /* ---------- Accueil (en-tête .haut) : le menu s'ouvre par-dessus la page ---------- */
 @media (max-width: 1040px) {
   .haut.has-menu { position: relative; flex-wrap: nowrap; }
-  .haut.has-menu .menu-btn:not([hidden]) { display: inline-flex; align-items: center; gap: 9px; min-height: 42px; padding: 0 14px; background: none; border: 1px solid rgba(255, 255, 255, .22); border-radius: 8px; color: #FAFAFA; cursor: pointer; }
+  .haut.has-menu .menu-btn:not([hidden]) { display: inline-flex; align-items: center; gap: 9px; min-height: 42px; padding: 0 14px; background: none; border: 1px solid rgba(255, 255, 255, .22); border-radius:0; color: #FAFAFA; cursor: pointer; }
   .haut.has-menu > .haut-nav { display: none; }
   .haut.has-menu .ecrire { display: none; }
-  .haut.has-menu.open > .haut-nav { display: flex; flex-direction: column; align-items: stretch; gap: 0; position: absolute; z-index: 40; top: calc(100% + 10px); left: 0; right: 0; width: auto; margin: 0; padding: 6px 18px 18px; background: #0F1C2E; border: 1px solid rgba(255, 255, 255, .1); border-radius: 14px; box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .7); overflow: visible; animation: mm-in .18s ease-out; }
+  .haut.has-menu.open > .haut-nav { display: flex; flex-direction: column; align-items: stretch; gap: 0; position: absolute; z-index: 40; top: calc(100% + 10px); left: 0; right: 0; width: auto; margin: 0; padding: 6px 18px 18px; background: #0D0E10; border: 1px solid rgba(255, 255, 255, .1); border-radius:0; box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .7); overflow: visible; animation: mm-in .18s ease-out; }
   .haut.has-menu.open > .haut-nav a { display: block; padding: 15px 2px; font-size: 16.5px; color: #FAFAFA; border-bottom: 1px solid rgba(255, 255, 255, .08); white-space: normal; }
-  .haut.has-menu.open > .haut-nav a.nav-ecrire { display: flex; justify-content: center; margin-top: 16px; padding: 14px; border: 0; border-radius: 8px; background: #C2501C; font-weight: 700; }
+  .haut.has-menu.open > .haut-nav a.nav-ecrire { display: flex; justify-content: center; margin-top: 16px; padding: 14px; border: 0; border-radius:0; background: #C2470A; font-weight: 700; }
 }
 /* Accueil, téléphone et ordinateur : la devise monte, puis « visible » apparaît */
 .scene .enonce > span:not(.h1-kw) { animation: hero-up .8s cubic-bezier(.2, .7, .2, 1) both; }
@@ -86,13 +86,13 @@
   .vbs-barre nav { display: none; }
   .vbs-barre .container { min-height: 30px; }
   .nav .nav-autres { display: block; margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(0, 0, 0, .08); }
-  .nav .nav-autres span { display: block; font-size: 11.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #8A9099; padding: 6px 4px; }
+  .nav .nav-autres span { display: block; font-size: 11.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #8A8F98; padding: 6px 4px; }
   .nav .nav-autres a { display: block; }
 }
 
 /* ---------- « Voir plus » : listes longues repliées sur téléphone ---------- */
 .vp-cache { display: none !important; }
-.vp-btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 48px; margin-top: 14px; padding: 0 16px; border-radius: 10px; border: 1px solid currentColor; background: transparent; color: inherit; font: 600 15px/1.2 Inter, -apple-system, "Segoe UI", sans-serif; cursor: pointer; opacity: .9; }
+.vp-btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 48px; margin-top: 14px; padding: 0 16px; border-radius:0; border: 1px solid currentColor; background: transparent; color: inherit; font: 600 15px/1.2 Inter, -apple-system, "Segoe UI", sans-serif; cursor: pointer; opacity: .9; }
 .vp-btn::after { content: ""; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); }
 .vp-btn[aria-expanded="true"]::after { transform: rotate(-135deg) translateY(-2px); }
 
@@ -102,18 +102,18 @@
    sans quoi les dernières lignes restent masquées quel que soit le défilement. */
 body.a-barre .pied, body.a-barre .site-footer, body.a-barre .site-foot { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
 @media (max-width: 700px) {
-  .barre-demo { display: flex; box-sizing: border-box; max-width: calc(100vw - 24px); position: fixed; z-index: 60; left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); padding: 8px; border-radius: 16px; background: rgba(16, 30, 48, .88); border: 1px solid rgba(255, 255, 255, .12); box-shadow: 0 18px 40px -12px rgba(0, 0, 0, .55); -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4); transform: translateY(calc(100% + 24px)); opacity: 0; transition: transform .35s cubic-bezier(.2, .8, .2, 1), opacity .25s; pointer-events: none; }
+  .barre-demo { display: flex; box-sizing: border-box; max-width: calc(100vw - 24px); position: fixed; z-index: 60; left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); padding: 8px; border-radius:0; background: rgba(16, 18, 20, .88); border: 1px solid rgba(255, 255, 255, .12); box-shadow: 0 18px 40px -12px rgba(0, 0, 0, .55); -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4); transform: translateY(calc(100% + 24px)); opacity: 0; transition: transform .35s cubic-bezier(.2, .8, .2, 1), opacity .25s; pointer-events: none; }
   .barre-demo.visible { transform: none; opacity: 1; pointer-events: auto; }
-  .barre-demo a { flex: 1; display: inline-flex; align-items: center; justify-content: center; min-height: 46px; border-radius: 11px; background: #C4521C; color: #fff; font: 600 15px/1 Inter, -apple-system, "Segoe UI", sans-serif; text-decoration: none; white-space: normal; text-align: center; min-width: 0; padding: 0 10px; box-sizing: border-box; }
+  .barre-demo a { flex: 1; display: inline-flex; align-items: center; justify-content: center; min-height: 46px; border-radius:0; background: #C2470A; color: #fff; font: 600 15px/1 Inter, -apple-system, "Segoe UI", sans-serif; text-decoration: none; white-space: normal; text-align: center; min-width: 0; padding: 0 10px; box-sizing: border-box; }
 }
 @media (max-width: 700px) and (prefers-reduced-motion: reduce) { .barre-demo { transition: none; } }
 
 /* Ordinateur : même bouton « Demander une démo », compact et centré en bas */
 @media (min-width: 701px) {
-  .barre-demo { display: flex; position: fixed; z-index: 60; left: 50%; bottom: 22px; padding: 6px; border-radius: 14px; background: rgba(16, 30, 48, .82); border: 1px solid rgba(255, 255, 255, .12); box-shadow: 0 18px 40px -12px rgba(0, 0, 0, .55); -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4); transform: translate(-50%, calc(100% + 30px)); opacity: 0; transition: transform .35s cubic-bezier(.2, .8, .2, 1), opacity .25s; pointer-events: none; }
+  .barre-demo { display: flex; position: fixed; z-index: 60; left: 50%; bottom: 22px; padding: 6px; border-radius:0; background: rgba(16, 18, 20, .82); border: 1px solid rgba(255, 255, 255, .12); box-shadow: 0 18px 40px -12px rgba(0, 0, 0, .55); -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4); transform: translate(-50%, calc(100% + 30px)); opacity: 0; transition: transform .35s cubic-bezier(.2, .8, .2, 1), opacity .25s; pointer-events: none; }
   .barre-demo.visible { transform: translate(-50%, 0); opacity: 1; pointer-events: auto; }
-  .barre-demo a { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 34px; border-radius: 10px; background: #C4521C; color: #fff; font: 600 15px/1 Inter, -apple-system, "Segoe UI", sans-serif; text-decoration: none; white-space: nowrap; }
-  .barre-demo a:hover { background: #EA7A44; }
+  .barre-demo a { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 34px; border-radius:0; background: #C2470A; color: #fff; font: 600 15px/1 Inter, -apple-system, "Segoe UI", sans-serif; text-decoration: none; white-space: nowrap; }
+  .barre-demo a:hover { background: #FF7A33; }
 }
 @media (min-width: 701px) and (prefers-reduced-motion: reduce) { .barre-demo { transition: none; } }
 /* En-tête des pages intérieures : le bouton Menu reste à droite, même sans bouton de langue */

@@ -33,7 +33,7 @@
 .p-epi .epi-stepper li {
   display: flex; flex-direction: column; align-items: center; text-align: center;
   padding: 26px 20px 24px; border: 1px solid var(--line, rgba(255, 255, 255, .12));
-  border-radius: 14px; background: rgba(255, 255, 255, .03);
+  border-radius:0; background: rgba(255, 255, 255, .03);
 }
 .p-epi .epi-stepper .num { width: 30px; height: 30px; font-size: 13.5px; }
 .p-epi .epi-stepper .sico { margin: 14px 0 12px; }

@@ -16,8 +16,8 @@
   .bref { text-align: left; }
 
   /* Les enjeux : grands blocs empilés, même format que les textes réglementaires */
-  .grille-3.pile-enjeux { display: flex; flex-direction: column; gap: 14px; background: none; border: 0; border-radius: 0; overflow: visible; }
-  .pile-enjeux .enjeu { position: relative; overflow: hidden; text-align: center; padding: 26px 22px 28px; border: 1px solid var(--ligne); border-radius: 18px; background: linear-gradient(160deg, rgba(255, 255, 255, .05), rgba(255, 255, 255, .015)); }
+  .grille-3.pile-enjeux { display: flex; flex-direction: column; gap: 14px; background: none; border: 0; border-radius:0; overflow: visible; }
+  .pile-enjeux .enjeu { position: relative; overflow: hidden; text-align: center; padding: 26px 22px 28px; border: 1px solid var(--ligne); border-radius:0; background: linear-gradient(160deg, rgba(255, 255, 255, .05), rgba(255, 255, 255, .015)); }
   .pile-enjeux .enjeu::before { content: ""; position: absolute; left: 0; top: 0; height: 2px; width: 100%; background: var(--signal); transform-origin: left; transform: scaleX(.18); transition: transform .9s cubic-bezier(.2, .7, .2, 1) .2s; }
   .pile-enjeux .enjeu .n { font: 700 13px/1 var(--sans); letter-spacing: .02em; }
   .pile-enjeux .enjeu h3 { font-size: 20px; margin-top: 12px; }
@@ -27,10 +27,10 @@
   .pile-enjeux.apparition .enjeu.vu::before, .pile-enjeux:not(.apparition) .enjeu::before { transform: scaleX(1); }
 
   /* Bascules : un bloc à la fois */
-  .bascule { display: grid; grid-template-columns: repeat(var(--n), 1fr); position: relative; gap: 0; margin: 0 0 18px; padding: 4px; border-radius: 12px; background: rgba(20, 36, 56, .82); border: 1px solid rgba(255, 255, 255, .1); }
-  .bascule button { position: relative; z-index: 1; min-height: 42px; padding: 6px 6px; border: 0; background: none; color: #B8BCC6; font: 600 13px/1.25 var(--sans); cursor: pointer; transition: color .25s; }
-  .bascule button[aria-selected="true"] { color: #0E1E30; }
-  .bascule-curseur { position: absolute; z-index: 0; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 8px) / var(--n)); border-radius: 9px; background: #FAFAFA; transform: translateX(calc(var(--i, 0) * 100%)); transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
+  .bascule { display: grid; grid-template-columns: repeat(var(--n), 1fr); position: relative; gap: 0; margin: 0 0 18px; padding: 4px; border-radius:0; background: rgba(20, 23, 25, .82); border: 1px solid rgba(255, 255, 255, .1); }
+  .bascule button { position: relative; z-index: 1; min-height: 42px; padding: 6px 6px; border: 0; background: none; color: #B6BCC4; font: 600 13px/1.25 var(--sans); cursor: pointer; transition: color .25s; }
+  .bascule button[aria-selected="true"] { color: #0B0C0D; }
+  .bascule-curseur { position: absolute; z-index: 0; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 8px) / var(--n)); border-radius:0; background: #FAFAFA; transform: translateX(calc(var(--i, 0) * 100%)); transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
   .a-bascule > *:not(.actif) { display: none; }
   .a-bascule > .actif { display: flex; }
   .frise.a-bascule > .fr-row.actif { display: block; }

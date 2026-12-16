@@ -2,10 +2,10 @@
 .bascule { display: none; }
 @media (max-width: 700px) {
   /* Bascules : un bloc à la fois */
-  .bascule { display: grid; grid-template-columns: repeat(var(--n), 1fr); position: relative; gap: 0; margin: 0 0 18px; padding: 4px; border-radius: 12px; background: rgba(20, 36, 56, .82); border: 1px solid rgba(255, 255, 255, .1); }
-  .bascule button { position: relative; z-index: 1; min-height: 42px; padding: 6px 6px; border: 0; background: none; color: #B8BCC6; font: 600 13px/1.25 var(--sans); cursor: pointer; transition: color .25s; }
-  .bascule button[aria-selected="true"] { color: #0E1E30; }
-  .bascule-curseur { position: absolute; z-index: 0; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 8px) / var(--n)); border-radius: 9px; background: #FAFAFA; transform: translateX(calc(var(--i, 0) * 100%)); transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
+  .bascule { display: grid; grid-template-columns: repeat(var(--n), 1fr); position: relative; gap: 0; margin: 0 0 18px; padding: 4px; border-radius:0; background: rgba(20, 23, 25, .82); border: 1px solid rgba(255, 255, 255, .1); }
+  .bascule button { position: relative; z-index: 1; min-height: 42px; padding: 6px 6px; border: 0; background: none; color: #B6BCC4; font: 600 13px/1.25 var(--sans); cursor: pointer; transition: color .25s; }
+  .bascule button[aria-selected="true"] { color: #0B0C0D; }
+  .bascule-curseur { position: absolute; z-index: 0; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 8px) / var(--n)); border-radius:0; background: #FAFAFA; transform: translateX(calc(var(--i, 0) * 100%)); transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
   .a-bascule > *:not(.actif) { display: none; }
   .a-bascule > .actif { display: flex; }
   .frise.a-bascule > .fr-row.actif { display: block; }

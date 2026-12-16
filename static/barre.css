@@ -1,13 +1,13 @@
 /* VB Safety · barre commune des sous-marques (Sapeur-pompier, Industrie & BTP) */
-.vbs-barre { background: #0E1E30; color: #A9B6C6; font: 500 13px/1 Inter, -apple-system, "Segoe UI", sans-serif; }
+.vbs-barre { background: #0B0C0D; color: #B6BCC4; font: 500 13px/1 Inter, -apple-system, "Segoe UI", sans-serif; }
 .vbs-barre .container { display: flex; align-items: center; gap: 18px; min-height: 36px; flex-wrap: wrap; }
-.vbs-barre a { color: #DCE3EA; text-decoration: none; display: inline-flex; align-items: center; min-height: 36px; }
+.vbs-barre a { color: #DEE0E3; text-decoration: none; display: inline-flex; align-items: center; min-height: 36px; }
 .vbs-barre a:hover { color: #fff; text-decoration: underline; }
 .vbs-barre .vbs-maison { font-weight: 700; letter-spacing: .18em; text-transform: uppercase; font-size: 12px; color: #fff; }
 .vbs-barre nav { display: flex; gap: 16px; margin-left: auto; overflow-x: auto; scrollbar-width: none; }
 .vbs-barre nav::-webkit-scrollbar { display: none; }
 @media (max-width: 640px) { .vbs-barre nav { margin-left: 0; width: 100%; gap: 14px; } .vbs-barre .container { gap: 0 12px; padding-top: 2px; } .vbs-barre .vbs-maison { min-height: 30px; } }
-.sb-crumbs { font-size: 13.5px; color: #5B616B; padding: 12px 0; border-bottom: 1px solid rgba(0,0,0,.06); background: #FAF8F5; }
+.sb-crumbs { font-size: 13.5px; color: #5A6069; padding: 12px 0; border-bottom: 1px solid rgba(0,0,0,.06); background: #FAF8F5; }
 .sb-crumbs .container { display: flex; flex-wrap: wrap; gap: 8px; }
 .sb-crumbs a { color: #1F2328; text-decoration: none; }
 .sb-crumbs a:hover { text-decoration: underline; }
@@ -20,14 +20,14 @@
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* Pages module : un seul en-tête. Un bouton « ← VB Safety » ramène au site principal, la mention démo est une pastille dans le bandeau */
-.vbs-retour { display: inline-flex; align-items: center; gap: 7px; flex: none; min-height: 36px; padding: 0 16px 0 0; margin-right: -6px; border-right: 1px solid rgba(0, 0, 0, .1); color: #5B616B; font: 600 13px/1 Inter, -apple-system, "Segoe UI", sans-serif; text-decoration: none; }
+.vbs-retour { display: inline-flex; align-items: center; gap: 7px; flex: none; min-height: 36px; padding: 0 16px 0 0; margin-right: -6px; border-right: 1px solid rgba(0, 0, 0, .1); color: #5A6069; font: 600 13px/1 Inter, -apple-system, "Segoe UI", sans-serif; text-decoration: none; }
 .vbs-retour:hover { color: #1F2328; }
 .vbs-retour span[aria-hidden] { font-size: 15px; transition: transform .2s; }
 .vbs-retour:hover span[aria-hidden] { transform: translateX(-3px); }
 .site-header .nav a { white-space: nowrap; }
 @media (max-width: 1360px) { .vbs-retour { padding-right: 12px; } .vbs-retour-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
 @media (max-width: 640px) {
-  .vbs-retour { justify-content: center; width: 38px; height: 38px; min-height: 0; padding: 0; margin: 0; border: 1px solid rgba(0, 0, 0, .12); border-radius: 10px; }
+  .vbs-retour { justify-content: center; width: 38px; height: 38px; min-height: 0; padding: 0; margin: 0; border: 1px solid rgba(0, 0, 0, .12); border-radius:0; }
   .vbs-retour-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
 .hero-haut { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin: 0 0 20px; }
@@ -47,11 +47,11 @@
    politique de sécurité du contenu en style-src 'self' : les styles en ligne y
    sont ignorés, la mise en forme passe donc par cette feuille. */
 .pied-rgpd { display: inline-flex; align-items: center; gap: 10px; margin-top: 18px;
-  padding: 8px 13px 8px 11px; border: 1px solid rgba(217,113,60,.45);
-  border-radius: 9px; text-decoration: none; max-width: max-content; }
+  padding: 8px 13px 8px 11px; border: 1px solid rgba(232, 89, 12,.45);
+  border-radius:0; text-decoration: none; max-width: max-content; }
 .pied-rgpd svg { flex: none; }
 .pied-rgpd span { font: 600 11.5px/1.35 var(--sans, system-ui); color: #A1A1AA; }
-.pied-rgpd strong { display: block; color: #E8EFF4; font-size: 11px;
+.pied-rgpd strong { display: block; color: #F2EFEA; font-size: 11px;
   letter-spacing: .16em; font-weight: 700; }
-.site-footer .pied-rgpd:hover, .pied-rgpd:hover { border-color: rgba(217,113,60,.85);
+.site-footer .pied-rgpd:hover, .pied-rgpd:hover { border-color: rgba(232, 89, 12,.85);
   text-decoration: none; }
