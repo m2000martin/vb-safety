@@ -209,7 +209,10 @@
   .detect{position:relative}
   .mos{position:relative;display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;
        background:var(--orange-sourd);border-block:4px solid var(--orange-sourd);
-       height:clamp(300px,42vw,580px)}
+       /* La hauteur suit la largeur : plafonnée à 580 px, les panneaux
+          devenaient des bandes larges au-delà de 1600 px (ratio 1,5 à 2560).
+          À 40 vw ils gardent un format debout, 0,83 à toutes les largeurs. */
+       height:clamp(420px,40vw,820px)}
   .mos .c{position:relative;overflow:hidden;background:#17191D}
   .ph{position:absolute;inset:0;background-size:cover}
   .ph::after{content:"";position:absolute;inset:0;
