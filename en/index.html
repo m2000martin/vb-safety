@@ -670,15 +670,22 @@
     .pied-col a{min-height:44px;display:flex;align-items:center;padding-block:0}
     .bas-pied a{min-height:38px;display:inline-flex;align-items:center}
 
-    /* Arrivée au défilement, puis mise en avant de la carte au centre. */
-    .espace{opacity:0;translate:0 24px;
-            transition:opacity .45s cubic-bezier(.2,.7,.3,1),
-                       translate .45s cubic-bezier(.2,.7,.3,1),
+    /* Les cartes entrent par le côté : la bande démarre décalée vers la droite
+       et revient en place quand la rangée arrive dans l'écran. Le décalage est
+       porté par le défilement lui-même, pas par une transformation, sinon la
+       largeur du carrousel bougerait pendant l'animation. */
+    .espaces{scroll-behavior:auto}
+    .espaces.glisse{scroll-behavior:smooth}
+    /* L'accrochage est coupé le temps de l'entrée, sinon il ramène la bande
+       sur un cran avant que le glissement ait commencé. */
+    .espaces.intro{scroll-snap-type:none}
+    .espace{opacity:0;
+            transition:opacity .5s cubic-bezier(.2,.7,.3,1),
                        scale .3s ease,box-shadow .3s ease,border-color .25s ease;
             padding:24px 22px 22px}
-    .espaces.vu .espace{opacity:.5;translate:0;scale:.955}
-    .espaces.vu .espace:nth-child(2){transition-delay:.09s}
-    .espaces.vu .espace:nth-child(3){transition-delay:.18s}
+    .espaces.vu .espace{opacity:.5;scale:.955}
+    .espaces.vu .espace:nth-child(2){transition-delay:.1s}
+    .espaces.vu .espace:nth-child(3){transition-delay:.2s}
     .espaces.vu .espace.actif{opacity:1;scale:1;
          box-shadow:0 12px 34px rgba(10,12,15,.16);border-color:var(--orange)}
     .espace::before{opacity:0;transition:opacity .25s ease}
@@ -693,7 +700,7 @@
     .cf{margin-top:32px}
 
     @media (prefers-reduced-motion:reduce){
-      .espace,.espaces.vu .espace{opacity:1;translate:0;scale:1;transition:none}
+      .espace,.espaces.vu .espace{opacity:1;scale:1;transition:none}
       .espaces.vu .espace:not(.actif){opacity:.82}
     }
   }
@@ -1079,7 +1086,26 @@
     var rangee = document.querySelector('.espaces');
     if (rangee && 'IntersectionObserver' in window) {
       new IntersectionObserver(function (v, o) {
-        if (v[0].isIntersecting) { rangee.classList.add('vu'); o.disconnect(); }
+        if (!v[0].isIntersecting) return;
+        o.disconnect();
+        // On pose la bande decalee d'une demi-carte vers la droite, puis on la
+        // ramene : les cartes entrent par le cote au lieu d'apparaitre sur place.
+        var carte = rangee.querySelector('.espace');
+        var recul = carte ? Math.round(carte.getBoundingClientRect().width * .8) : 180;
+        var doux = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (doux) {
+          rangee.classList.add('intro');
+          rangee.scrollLeft = recul;
+        }
+        rangee.classList.add('vu');
+        if (!doux) return;
+        requestAnimationFrame(function () {
+          rangee.classList.add('glisse');
+          rangee.scrollTo({ left: 0 });
+          setTimeout(function () {
+            rangee.classList.remove('intro');   // l'accrochage reprend
+          }, 700);
+        });
       }, { threshold: .25 }).observe(rangee);
 
       var centre = new IntersectionObserver(function (vues) {
