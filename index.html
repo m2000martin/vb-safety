@@ -575,10 +575,7 @@
             padding:22px 20px 20px}
     .espace p{max-width:none;margin-top:10px}
     .espace .aller{padding-top:24px}
-    .puces{display:flex;gap:7px;margin-top:18px}
-    .puces i{width:7px;height:7px;background:rgba(10,12,15,.22);
-             transition:background .2s ease,width .2s ease}
-    .puces i.on{width:22px;background:var(--orange)}
+    .puces{display:flex;gap:4px;margin-top:4px}
 
     /* Bandeau plus serre et un peu plus vif sur telephone. Fondu elargi :
        a 7 % il ne faisait que 27 px et les noms avaient l'air tranches. */
@@ -593,69 +590,104 @@
     .contact{scroll-margin-top:72px}
   }
 
-  /* ====== CENTRAGE ======
-     Demande de Martin : tout le contenu de lecture est centre. Les champs de
-     saisie et les colonnes de liens du pied restent au fer a gauche, un
-     formulaire centre ne se remplit pas et une colonne de liens centree ne se
-     balaye pas. */
-  .hero .dedans{text-align:center}
-  .titre span{display:block}
-  .filet{margin-inline:auto}
-  .sous{margin-inline:auto}
-  .actions{justify-content:center}
-  .quoi .dedans{justify-content:center;text-align:center}
+  /* ====== FER À GAUCHE ======
+     Un seul bord de référence sur toute la page, celui de gauche. Le centré
+     laissait le carrousel et le bandeau hors axe, parce qu'un défilement
+     horizontal s'accroche par nature au bord gauche. */
+  .hero .dedans,.quoi .dedans,.entete,.legende,
+  .contact .cg > div,.jalons,.parcours h2,.clair h2{
+    text-align:left;justify-items:start;align-items:flex-start}
+  .filet,.sous,.intro,.amorce,.legende,.parcours h2{margin-inline:0}
+  .intro{border-left:2px solid var(--orange);border-top:0;
+         padding-left:15px;padding-top:0;max-width:62ch}
+  .actions{justify-content:flex-start}
+  .quoi .dedans{justify-content:flex-start;text-align:left}
+  .contact .direct{justify-items:start}
+  .orgs li{text-align:left}
+  .orgs li::before{left:0;transform:none}
+  .cf .pied-form{justify-content:flex-start}
 
-  .entete{justify-items:center;text-align:center}
-  .clair h2{max-width:none}
-  .intro{border-left:0;border-top:2px solid var(--orange);
-         padding-left:0;padding-top:12px;margin-inline:auto;
-         max-width:76ch}
+  /* ====== CARTES ======
+     Un index, le titre, le texte, puis la référence réglementaire du métier.
+     Une carte qui cite l'article du code du travail n'est plus une tuile. */
+  .espace{text-align:left;align-items:stretch;background:#fff;
+          border:1px solid rgba(10,12,15,.13);padding:26px 24px 24px}
+  .espace h3{text-align:left}
+  .espace p{text-align:left;max-width:none}
+  .idx{display:block;font:500 11.5px/1 var(--mono);letter-spacing:.18em;
+       color:var(--orange);margin-bottom:12px}
+  .ref{display:block;margin-top:14px;padding-top:12px;
+       border-top:1px solid rgba(10,12,15,.12);
+       font:500 11.5px/1.5 var(--mono);letter-spacing:.07em;
+       text-transform:uppercase;color:#8A8F98}
+  .espace .aller{justify-content:flex-start;margin-top:auto;padding-top:18px}
 
-  .espace{text-align:center;align-items:center}
-  .espace p{max-width:32ch}
+  /* ====== PAGINATION ======
+     Trois segments de filet plutôt que trois points : c'est la même langue que
+     les traits orange du reste de la page, et la cible fait 34 px de haut. */
+  .puces i{width:34px;height:34px;background:none;position:relative;display:block}
+  .puces i::before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;
+                   transform:translateY(-50%);background:rgba(10,12,15,.2);
+                   transition:background .2s ease}
+  .puces i.on{width:34px;background:none}
+  .puces i.on::before{background:var(--orange)}
 
-  .parcours h2{margin-inline:auto;text-align:center;max-width:26ch}
-  .legende{text-align:center;margin-inline:auto;max-width:54ch}
+  /* ====== CONTACT EN CLAIR ======
+     Équipe, contact et pied faisaient 2 500 px du même noir à la suite.
+     L'alternance de valeur sépare mieux que n'importe quel trait. */
+  .contact{background:var(--os);color:var(--encre)}
+  .contact::before{display:none}
+  .contact .poussiere{display:none}
+  .contact h2{color:var(--encre)}
+  .contact .amorce,.contact .direct dt{color:#5A6069}
+  .contact .direct dd{color:var(--encre)}
+  .contact .direct dd a{color:var(--orange)}
+  .cf label{color:#454B54}
+  .cf input,.cf select,.cf textarea{background:#fff;
+    border:1px solid rgba(10,12,15,.18);color:var(--encre)}
+  .cf input::placeholder,.cf textarea::placeholder{color:#8A8F98}
+  .cf input:focus,.cf select:focus,.cf textarea:focus{border-color:var(--orange);
+    outline:2px solid rgba(232,89,12,.28);outline-offset:1px}
+  .cf .rgpd{color:#6E757E}
+  .jalons span{color:#8A8F98;border-top-color:rgba(10,12,15,.15)}
+  .jalons span.on{color:var(--encre);border-top-color:var(--orange)}
+  .retour{color:#5A6069}
+  .cf-msg{color:#454B54}
 
-  .contact .cg > div{text-align:center}
-  .contact .direct{justify-items:center}
-  .amorce{margin-inline:auto}
-  /* Le formulaire garde ses etiquettes a gauche de leurs champs. */
-  .cf,.cf label,.cf .rgpd,.cf-msg{text-align:left}
-  .cf .pied-form{justify-content:center}
-  .jalons{text-align:center}
-
-  /* ====== TÉLÉPHONE : RESSERRAGE ======
-     La page faisait 3 755 px pour un écran de 660, soit 5,7 écrans, dont
-     1 022 px de pied de page — le plus gros bloc du site, et le dernier. */
   @media (max-width:860px){
-    /* Les quatre colonnes de liens passent sur deux rangs au lieu d'une pile
-       de douze liens. */
-    .grille-pied{grid-template-columns:1fr 1fr;gap:26px 18px;
-                 padding-block:34px 6px}
-    .pied-marque{grid-column:1/-1}
-    .pied-marque p{font-size:13.5px;max-width:40ch}
-    .pied-marque .rgpd{margin-top:12px;font-size:12px;padding:8px 10px}
-    .pied-col h2{margin-bottom:6px}
-    .pied-col a{font-size:13.5px;padding-block:5px}
-    .bas-pied{padding-block:16px 24px;font-size:12px}
+    /* Cibles tactiles : 44 px minimum (Apple HIG), 48 dp (Material). */
+    .puces{gap:4px;margin-top:4px}
+    .espace .aller{min-height:44px;display:inline-flex;align-items:center}
+    .pied-col a{min-height:44px;display:flex;align-items:center;padding-block:0}
+    .bas-pied a{min-height:38px;display:inline-flex;align-items:center}
 
-    /* Le bandeau : fondu bien plus large, sinon les noms sont tranches net
-       sur l'arete de l'ecran, et des pas plus courts pour en voir trois. */
-    .bandeau{margin-top:26px;margin-bottom:24px}
-    .bandeau::before,.bandeau::after{width:86px}
-    .orgs li{padding-inline:18px}
-    .orgs b{font-size:18px}
-    .orgs span{font-size:12px}
+    /* Arrivée au défilement, puis mise en avant de la carte au centre. */
+    .espace{opacity:0;translate:0 24px;
+            transition:opacity .45s cubic-bezier(.2,.7,.3,1),
+                       translate .45s cubic-bezier(.2,.7,.3,1),
+                       scale .3s ease,box-shadow .3s ease,border-color .25s ease;
+            padding:24px 22px 22px}
+    .espaces.vu .espace{opacity:.5;translate:0;scale:.955}
+    .espaces.vu .espace:nth-child(2){transition-delay:.09s}
+    .espaces.vu .espace:nth-child(3){transition-delay:.18s}
+    .espaces.vu .espace.actif{opacity:1;scale:1;
+         box-shadow:0 12px 34px rgba(10,12,15,.16);border-color:var(--orange)}
+    .espace::before{opacity:0;transition:opacity .25s ease}
+    .espace.actif::before{opacity:1}
+    .espace[data-actif]:not(.actif){border-color:rgba(10,12,15,.13)}
 
-    /* Moins d'air entre les blocs : le centrage en avait ajoute partout. */
-    .parcours{padding-block:40px 34px}
-    .contact{padding-block:40px 44px}
-    .contact .direct{margin-top:18px}
-    .contact .direct dd{margin-top:2px}
-    .amorce{margin-top:10px}
-    .cf{margin-top:24px}
-    .legende{margin-top:0}
+    /* Rythme vertical sur une base de 8 px. */
+    .clair{padding-block:48px 40px}
+    .parcours{padding-block:48px 40px}
+    .contact{padding-block:48px 48px}
+    .espaces{margin-top:32px}
+    .bandeau{margin-top:24px;margin-bottom:24px}
+    .cf{margin-top:32px}
+
+    @media (prefers-reduced-motion:reduce){
+      .espace,.espaces.vu .espace{opacity:1;translate:0;scale:1;transition:none}
+      .espaces.vu .espace:not(.actif){opacity:.82}
+    }
   }
 </style>
 <link rel="stylesheet" href="/static/titres.css?v=2">
@@ -738,18 +770,24 @@
 
     <div class="espaces">
       <a class="espace" data-actif href="/sapeurs-pompiers/">
+        <span class="idx">01</span>
         <h3>Sapeurs-pompiers</h3>
-        <p>Qui a été exposé, à quoi, combien de temps — à chaque intervention, sans saisie manuelle.</p>
+        <p>Qui a été exposé, à quoi et combien de temps, à chaque intervention, sans saisie manuelle.</p>
+        <span class="ref">Tableaux 16 bis et 30 · décret du 26 déc. 2025</span>
         <span class="aller">Voir l'espace sapeurs-pompiers</span>
       </a>
       <a class="espace" href="/industrie/">
+        <span class="idx">02</span>
         <h3>Industrie</h3>
         <p>La liste nominative des travailleurs exposés aux CMR, tenue à jour et exportable.</p>
+        <span class="ref">Liste nominative · art. R.4412-93-1</span>
         <span class="aller">Voir l'espace industrie</span>
       </a>
       <a class="espace" href="/collectivites/">
+        <span class="idx">03</span>
         <h3>Collectivités</h3>
         <p>Le suivi des agents et le document unique, sans visite préalable ni matériel à installer.</p>
+        <span class="ref">Document unique · code du travail</span>
         <span class="aller">Voir l'espace collectivités</span>
       </a>
     </div>
@@ -1030,6 +1068,24 @@
         .then(function () { bouton.disabled = false; bouton.textContent = 'Envoyer'; });
     });
   })();
+
+  // Les trois cartes : arrivée au défilement, puis mise en avant de celle qui
+  // occupe le centre du carrousel. Téléphone seulement.
+  if (innerWidth <= 860) {
+    var rangee = document.querySelector('.espaces');
+    if (rangee && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (v, o) {
+        if (v[0].isIntersecting) { rangee.classList.add('vu'); o.disconnect(); }
+      }, { threshold: .25 }).observe(rangee);
+
+      var centre = new IntersectionObserver(function (vues) {
+        vues.forEach(function (v) {
+          v.target.classList.toggle('actif', v.intersectionRatio > .62);
+        });
+      }, { root: rangee, threshold: [0, .62, 1] });
+      [].forEach.call(rangee.querySelectorAll('.espace'), function (c) { centre.observe(c); });
+    }
+  }
 
   // Formulaire en deux etapes, telephone seulement.
   (function () {
