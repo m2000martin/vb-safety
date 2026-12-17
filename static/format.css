@@ -210,23 +210,6 @@ form,form label,table,.tableau,.faq,.textes,
 
 .bref{width:100%}
 .bref-t{text-align:center}
-@media (min-width:860px){
-  .bref .bref-t{padding-block:14px}
-  /* Les trois chiffres côte à côte : le bandeau tient sur une ligne au lieu
-     d'empiler trois rangées sous le titre. */
-  .bref > div{display:block !important;text-align:center;padding:22px 24px 24px}
-  .bref{display:grid;grid-template-columns:repeat(3,1fr);
-        grid-template-areas:"t t t" "a b c"}
-  .bref .bref-t{grid-area:t}
-  .bref > div:nth-of-type(1){grid-area:a}
-  .bref > div:nth-of-type(2){grid-area:b}
-  .bref > div:nth-of-type(3){grid-area:c}
-  .bref > div + div{border-top:0 !important;border-left:1px solid var(--ligne)}
-  /* b est en ligne par défaut : sans display:block le chiffre et sa
-     légende se collent (« Groupe 1Le métier… »). */
-  .bref b{display:block;margin-bottom:8px}
-  .bref span{display:block}
-}
 
 @media (max-width:860px){
   /* Le chapeau restait aligné à gauche sous un titre centré. */
@@ -277,3 +260,38 @@ form,form label,table,.tableau,.faq,.textes,
   .hero-photo{animation:none}
   .entree{opacity:1;transform:none}
 }
+
+/* ====== « EN BREF » : UNE AFFIRMATION À LA FOIS ======
+   Les trois cases côte à côte faisaient un bandeau que l'œil survolait.
+   Elles passent une par une, toutes les cinq secondes, avec un repère de
+   position cliquable. Le bandeau garde une hauteur fixe pour ne pas
+   secouer la page à chaque changement. */
+.bref-auto{display:block !important;position:relative;overflow:hidden}
+.bref-auto .bref-t{text-align:center}
+.bref-piste{position:relative;min-height:132px}
+@media (max-width:620px){.bref-piste{min-height:168px}}
+.bref-auto .bref-piste > div{position:absolute;inset:0;display:flex !important;
+  flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:26px 28px;border-top:0 !important;gap:8px;
+  opacity:0;transform:translateX(26px);pointer-events:none;
+  transition:opacity .5s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.bref-auto .bref-piste > div.on{opacity:1;transform:none;pointer-events:auto}
+.bref-auto .bref-piste > div::after{display:none}
+.bref-auto b{display:block;font-size:clamp(26px,3vw,38px) !important;line-height:1.05}
+.bref-auto span{display:block;max-width:46ch;margin-inline:auto}
+
+.bref-puces{display:flex;gap:4px;justify-content:center;padding:0 0 14px}
+.bref-puces i{display:block;width:34px;height:22px;position:relative;cursor:pointer}
+.bref-puces i::before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;
+  transform:translateY(-50%);background:rgba(255,255,255,.2);
+  transition:background .25s ease}
+.bref-puces i.on::before{background:var(--orange)}
+
+/* `.bref div` de secteurs.css s'applique à toutes les div descendantes, donc
+   aussi à la piste et au repère de position, qui héritaient d'une grille en
+   deux colonnes et d'un filet supérieur. */
+.bref .bref-piste{display:block !important;grid-template-columns:none !important;
+  padding:0 !important;border-top:0 !important;align-items:stretch !important;gap:0 !important}
+.bref .bref-puces{display:flex !important;grid-template-columns:none !important;
+  padding:0 0 14px !important;border-top:0 !important;gap:4px !important;
+  align-items:center !important}

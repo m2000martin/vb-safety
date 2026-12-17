@@ -130,3 +130,51 @@
   }, { rootMargin: '0px 0px -8% 0px', threshold: .2 });
   cibles.forEach(function (e) { io.observe(e); });
 })();
+
+/* ---- « En bref » : une affirmation à la fois, qui défile toute seule ---- */
+(function () {
+  var bref = document.querySelector('.bref');
+  if (!bref) return;
+  var cases = [].slice.call(bref.children).filter(function (e) { return e.tagName === 'DIV'; });
+  if (cases.length < 2) return;
+
+  var piste = document.createElement('div'); piste.className = 'bref-piste';
+  cases[0].parentNode.insertBefore(piste, cases[0]);
+  cases.forEach(function (c) { piste.appendChild(c); });
+
+  var pager = document.createElement('div'); pager.className = 'bref-puces';
+  pager.setAttribute('aria-hidden', 'true');
+  cases.forEach(function () { pager.appendChild(document.createElement('i')); });
+  bref.appendChild(pager);
+
+  var n = 0, minuteur = 0;
+  var doux = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function montre(i) {
+    n = (i + cases.length) % cases.length;
+    cases.forEach(function (c, k) { c.classList.toggle('on', k === n); });
+    [].forEach.call(pager.children, function (p, k) { p.classList.toggle('on', k === n); });
+  }
+  function relance() { clearInterval(minuteur); if (doux) minuteur = setInterval(function () { montre(n + 1); }, 5200); }
+  [].forEach.call(pager.children, function (p, k) {
+    p.addEventListener('click', function () { montre(k); relance(); });
+  });
+  bref.addEventListener('mouseenter', function () { clearInterval(minuteur); });
+  bref.addEventListener('mouseleave', relance);
+  // Glissement au doigt
+  var x0 = null;
+  bref.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; clearInterval(minuteur); }, { passive: true });
+  bref.addEventListener('touchend', function (e) {
+    if (x0 === null) return;
+    var d = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(d) > 40) montre(n + (d < 0 ? 1 : -1));
+    relance();
+  }, { passive: true });
+
+  montre(0);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      es[0].isIntersecting ? relance() : clearInterval(minuteur);
+    }, { threshold: .3 }).observe(bref);
+  } else relance();
+  bref.classList.add('bref-auto');
+})();
