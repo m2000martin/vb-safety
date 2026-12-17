@@ -592,16 +592,28 @@
     .espace .aller{padding-top:24px}
     .puces{display:flex;gap:4px;margin-top:4px;justify-content:center}
 
-    /* Bandeau plus serre et un peu plus vif sur telephone. Fondu elargi :
-       a 7 % il ne faisait que 27 px et les noms avaient l'air tranches. */
-    .ruban{animation-duration:30s}
-    .orgs b{font-size:21px}
-    .orgs span{font-size:12.5px}
-    .orgs li{padding-inline:26px}
-    .orgs b{font-size:19px}
-    .orgs span{font-size:12.5px}
-    .bandeau{-webkit-mask-image:linear-gradient(90deg,transparent,#000 13%,#000 87%,transparent);
-             mask-image:linear-gradient(90deg,transparent,#000 13%,#000 87%,transparent)}
+    /* ====== EQUIPE SUR TELEPHONE ======
+       Sur une seule ligne, un nom fait presque la largeur de l'ecran : on
+       en voyait un et demi, toujours coupe par le fondu. Deux lignes qui
+       defilent en sens inverse, trois organismes chacune : chaque nom a la
+       place de passer en entier, et le croisement des deux sens donne le
+       mouvement que la ligne unique n'avait pas. */
+    .ruban{animation-duration:26s}
+    .ruban.inverse{animation-direction:reverse;animation-duration:30s}
+    .bandeau + .bandeau{margin-top:10px}
+    .orgs li{padding-inline:18px;padding-top:18px}
+    .orgs li::before{width:6px;height:6px}
+    .orgs b{font-size:18px;letter-spacing:-.015em}
+    /* « Allemagne · Sécurité et décontamination » fait 460 px d'un bloc :
+       sur un ecran de 393 px cet organisme occupait la ligne entiere.
+       La legende passe sur deux lignes, les elements redeviennent
+       etroits et il en tient deux a l'ecran. */
+    .orgs span{margin-top:6px;font-size:12px;
+      white-space:normal;max-width:19ch;margin-inline:auto;line-height:1.35}
+    /* Fondu reserre : a 13 % il mordait 51 px de chaque cote, soit un quart
+       de l'ecran, et c'est la que les noms avaient l'air tranches. */
+    .bandeau{-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);
+             mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
 
 
     .contact{scroll-margin-top:72px}
@@ -1308,6 +1320,37 @@
     zones.forEach(function (z) { if (z) obs.observe(z); });
     pouce.setAttribute('data-range', '');
   }
+
+  /* Equipe sur telephone : le bandeau unique se dedouble en deux lignes qui
+     defilent en sens inverse, trois organismes chacune. Fait en JS plutot
+     qu'en dur dans le HTML pour que le balisage reste celui d'une seule
+     liste sur ordinateur, et pour que le repli sans script soit la ligne
+     unique actuelle. */
+  (function () {
+    var un = document.querySelector('.parcours .bandeau');
+    if (!un || innerWidth > 860) return;
+    var listes = un.querySelectorAll('.orgs');
+    if (listes.length < 2 || listes[0].children.length < 4) return;
+    var coupe = Math.ceil(listes[0].children.length / 2);
+
+    var deux = un.cloneNode(true);
+    deux.querySelector('.ruban').classList.add('inverse');
+    deux.setAttribute('aria-hidden', 'true');
+    // Le clone herite de .rvl, pose plus haut, mais l'observateur ne le
+    // surveille pas : sans ca il resterait a opacite 0.
+    deux.classList.remove('rvl');
+    un.insertAdjacentElement('afterend', deux);
+
+    function garder(bandeau, debut, fin) {
+      [].forEach.call(bandeau.querySelectorAll('.orgs'), function (ul) {
+        [].slice.call(ul.children).forEach(function (li, i) {
+          if (i < debut || i >= fin) li.remove();
+        });
+      });
+    }
+    garder(un, 0, coupe);
+    garder(deux, coupe, 99);
+  })();
 
 </script>
 
