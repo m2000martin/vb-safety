@@ -323,3 +323,20 @@ form,form label,table,.tableau,.faq,.textes,
 /* La section épinglée garde sa hauteur : sans fond opaque sur toute la
    hauteur, le noir réapparaissait pendant le défilement bloqué. */
 .sec-enjeux.epingle{background:#F2EFEA !important}
+
+/* ====== TROIS REPÈRES EN UNE LIGNE ======
+   « En bref » occupait un bandeau entier juste sous le hero pour trois
+   faits. Les mêmes faits tiennent sur une ligne, dans la bande claire,
+   au-dessus de la source. */
+.reperes{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;
+  gap:10px clamp(20px,3vw,44px);margin:28px 0 14px;padding:0}
+.reperes li{font:400 14px/1.5 var(--sans);color:#B6BCC4;
+  max-width:30ch;text-align:center}
+.reperes b{display:inline;font-weight:650;color:var(--orange-clair,#FF7A33)}
+/* Sur la bande claire, les repères reprennent l'encre de la section. */
+.sec-enjeux .reperes li{color:#3A4047}
+.sec-enjeux .reperes b{color:#B8440A}
+@media (max-width:700px){
+  .reperes{flex-direction:column;align-items:center;gap:8px}
+  .reperes li{max-width:36ch}
+}

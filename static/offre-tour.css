@@ -7,7 +7,7 @@
 
 .offres[data-tour] .offre {
   position: relative; overflow: hidden;
-  background: linear-gradient(180deg, #0C1B2C, #0A1624);
+  background: linear-gradient(180deg, #111416, #0B0C0D);
   border-color: rgba(255, 255, 255, .055);
   transition: background .6s ease, border-color .6s ease, box-shadow .6s ease,
               transform .6s cubic-bezier(.2, .7, .3, 1);
@@ -15,20 +15,20 @@
 
 /* cartes en retrait : titre et puces gardent leur contraste, le reste s'estompe */
 .offres[data-tour] .offre > p,
-.offres[data-tour] .offre li { color: #8695A6; transition: color .6s ease; }
-.offres[data-tour] .offre h3 { color: #BAC6D2; transition: color .6s ease; }
-.offres[data-tour] .offre .lien { color: #B4C1CE; transition: color .6s ease; }
+.offres[data-tour] .offre li { color: #878F99; transition: color .6s ease; }
+.offres[data-tour] .offre h3 { color: #D7DADE; transition: color .6s ease; }
+.offres[data-tour] .offre .lien { color: #B6BCC4; transition: color .6s ease; }
 
 /* carte active : fond plus clair, liseré orange, léger soulèvement */
 .offres[data-tour] .offre.vedette {
-  background: linear-gradient(180deg, #1D3650, #13263B);
+  background: linear-gradient(180deg, #1B1E21, #131619);
   border-color: rgba(232, 89, 12, .5);
   box-shadow:none;
   transform: translateY(-6px);
 }
 .offres[data-tour] .offre.vedette h3 { color: #fff; }
-.offres[data-tour] .offre.vedette > p { color: #BCC9D6; }
-.offres[data-tour] .offre.vedette li { color: #DEE0E3; }
+.offres[data-tour] .offre.vedette > p { color: #B6BCC4; }
+.offres[data-tour] .offre.vedette li { color: #DADDE1; }
 .offres[data-tour] .offre.vedette .lien { color: #fff; }
 
 /* jauge du tour, en haut de la carte active */
