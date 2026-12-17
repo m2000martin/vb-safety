@@ -53,7 +53,7 @@
  .dm-row .btn{flex:1}
 }
 </style>
-<link rel="stylesheet" href="/static/format.css?v=23">
+<link rel="stylesheet" href="/static/format.css?v=24">
 <link rel="stylesheet" href="/static/titres.css?v=2">
 </head>
 <body>
@@ -97,8 +97,8 @@
         <div class="dv-2">
           <div class="dv-f"><label for="dv-nom">Full name <i>required</i></label><input id="dv-nom" name="nom" type="text" maxlength="120" autocomplete="name" required></div>
           <div class="dv-f"><label for="dv-fct">Role</label><input id="dv-fct" name="fonction" type="text" maxlength="80" autocomplete="organization-title" list="dv-fcts"><datalist id="dv-fcts"><option value="Mayor"><option value="Deputy mayor"><option value="Chief executive"><option value="Town clerk"><option value="Head of technical services"></datalist></div>
-          <div class="dv-f"><label for="dv-mail">Work e-mail <i>required</i></label><input id="dv-mail" name="email" type="email" maxlength="160" autocomplete="email" required></div>
-          <div class="dv-f"><label for="dv-tel">Phone</label><input id="dv-tel" name="telephone" type="tel" maxlength="30" autocomplete="tel"></div>
+          <div class="dv-f"><label for="dv-mail">Work e-mail <i>required</i></label><input id="dv-mail" name="email" type="email" maxlength="160" autocomplete="email" inputmode="email" required></div>
+          <div class="dv-f"><label for="dv-tel">Phone</label><input id="dv-tel" name="telephone" type="tel" maxlength="30" autocomplete="tel" inputmode="tel"></div>
         </div>
         <div class="dv-f"><label for="dv-msg-t">Anything to add? (optional)</label><textarea id="dv-msg-t" name="message" rows="3" maxlength="1500"></textarea></div>
       </fieldset>

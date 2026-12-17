@@ -15,7 +15,7 @@
 <link rel="preload" href="/static/fonts/inter-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/static/fonts.css?v=3">
 <link rel="stylesheet" href="/scan/scan.css?v=9">
-<link rel="stylesheet" href="/static/format.css?v=23">
+<link rel="stylesheet" href="/static/format.css?v=24">
 <link rel="stylesheet" href="/static/titres.css?v=2">
 </head>
 <body>
@@ -110,15 +110,24 @@
 
     <form id="nl" novalidate>
       <div class="ch2">
+        <label class="nl-sr" for="nl-nom" data-t="lnom">Name</label>
+        <label class="nl-sr" for="nl-fonction" data-t="lfonction">Role</label>
         <input type="text" id="nl-nom" name="nom" autocomplete="name" required
           data-t-ph="phnom" placeholder="Name">
         <input type="text" id="nl-fonction" name="fonction" autocomplete="organization-title" required
           data-t-ph="phfonction" placeholder="Role">
       </div>
-      <input type="email" id="nl-email" name="email" autocomplete="email" required
+      <label class="nl-sr" for="nl-email" data-t="lemail">Email</label>
+      <input type="email" id="nl-email" name="email" autocomplete="email" inputmode="email" required
         data-t-ph="phemail" placeholder="Email">
       <!-- piège à robots : un humain ne remplit pas ce champ -->
       <input type="text" name="site_web" tabindex="-1" autocomplete="off" aria-hidden="true" class="piege">
+      <!-- Consentement obligatoire : sans lui le formulaire envoyait nom, fonction
+           et e-mail au serveur sans base légale affichée. Même motif que sur /. -->
+      <label class="case" for="nl-accord"><input id="nl-accord" name="consentement" type="checkbox" required value="oui">
+        <span><span data-t="nlaccord">I agree that my details may be used to send me this newsletter, in line with the
+        privacy policy and the terms of use.</span> <a href="/confidentialite/" data-t="nlconf2">Privacy policy</a>
+        · <a href="/cgu/" data-t="nlcgu">Terms of use</a> <em>*</em></span></label>
       <button type="submit" class="bt bt-un" id="nl-envoyer" data-evt="scan:newsletter">
         <span data-t="nlb">Subscribe</span>
       </button>

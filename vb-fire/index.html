@@ -705,7 +705,7 @@ html.fs-lock, html.fs-lock body { overflow: hidden; }
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/static/format.css?v=23">
+<link rel="stylesheet" href="/static/format.css?v=24">
 <link rel="stylesheet" href="/static/titres.css?v=2">
 </head>
 <body>
@@ -973,9 +973,9 @@ html.fs-lock, html.fs-lock body { overflow: hidden; }
       <div class="ms-head full"><div class="ms-top"><span class="ms-count" id="ms-count">1 / 3</span><span class="ms-title" id="ms-title"></span></div><div class="ms-bar"><i id="ms-bar"></i></div></div>
       <div class="fstep on full" data-s="1" data-i18n-t="fs3">
         <div><label for="f-name"><span data-i18n="l_name">Nom et prénom</span> <i>*</i></label><input class="cf-input" id="f-name" name="name" type="text" autocomplete="name" required></div>
-        <div><label for="f-email"><span data-i18n="l_email">Email</span> <i>*</i></label><input class="cf-input" id="f-email" name="email" type="email" autocomplete="email" required></div>
-        <div><label for="f-commune"><span data-i18n="l_commune">Commune et département</span> <i>*</i></label><input class="cf-input" id="f-commune" name="commune" type="text" required></div>
-        <div><label for="f-phone"><span data-i18n="l_phone">Téléphone</span> <small class="opt" data-i18n="opt">(facultatif)</small></label><input class="cf-input" id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="06 12 34 56 78"></div>
+        <div><label for="f-email"><span data-i18n="l_email">Email</span> <i>*</i></label><input class="cf-input" id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required></div>
+        <div><label for="f-commune"><span data-i18n="l_commune">Commune et département</span> <i>*</i></label><input class="cf-input" id="f-commune" name="commune" type="text" autocomplete="address-level2" required></div>
+        <div><label for="f-phone"><span data-i18n="l_phone">Téléphone</span> <small class="opt" data-i18n="opt">(facultatif)</small></label><input class="cf-input" id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="06 12 34 56 78"></div>
         <div><label for="f-when" data-i18n="l_when">Quand souhaitez-vous être rappelé ?</label>
         <select class="cf-input" id="f-when" name="callback">
           <option value="" data-i18n="ow0">Pas de rappel</option>

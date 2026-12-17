@@ -354,3 +354,16 @@ form,form label,table,.tableau,.faq,.textes,
       box-sizing:border-box;padding-block:clamp(88px,11vh,140px) clamp(48px,7vh,96px)}
 .hero > .wrap{width:100%}
 @supports not (height:100svh){.hero{min-height:100vh}}
+
+
+/* ====== BOUTONS PLEINS : CONTRASTE ======
+   Texte blanc sur #E8590C = 3,58:1, sous le seuil AA de 4,5. #C2470A, déjà
+   dans la palette et déjà utilisé sur la barre flottante, donne 5,00:1.
+   Seuls les boutons pleins changent ; filets, carrés, pastilles et
+   sur-titres gardent l'orange vif, qui est décoratif. */
+.top .ecrire,.btn-p,.btn-primary,.top .onglets a.mm-cta,.cta .btn-p,
+a.principal,.barre-demo a{background:#C2470A !important;
+  border-color:#C2470A !important;color:#fff !important}
+.top .ecrire:hover,.btn-p:hover,.btn-primary:hover,
+.top .onglets a.mm-cta:hover,a.principal:hover,
+.barre-demo a:hover{background:#A83D08 !important;border-color:#A83D08 !important}

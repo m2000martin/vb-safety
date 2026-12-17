@@ -42,12 +42,18 @@
          'réglementation change, et ce que nous apprenons sur le terrain.',
     nlb: "S'inscrire",
     phnom: 'Nom', phfonction: 'Fonction', phemail: 'Adresse e-mail',
+    lnom: 'Nom', lfonction: 'Fonction', lemail: 'Adresse e-mail',
     nlrgpd: "Vos coordonnées servent uniquement à l'envoi de cette lettre, sont conservées en " +
             'France et ne sont jamais transmises. Un clic suffit pour se désinscrire.',
     nlconf: 'Confidentialité',
     nlok: 'Inscription enregistrée. Merci, à bientôt.',
     nlerr: "Le serveur ne répond pas. Écrivez-nous à " + EMAIL + ".",
     nlchamps: 'Merci de compléter les trois champs.',
+    nlaccord: "J'accepte que mes coordonnées soient utilisées pour l'envoi de cette lettre, " +
+              "conformément à la politique de confidentialité et aux conditions d'utilisation.",
+    nlconf2: 'Politique de confidentialité',
+    nlcgu: "Conditions d'utilisation",
+    nlaccordko: 'Merci de cocher la case de consentement.',
     vcfok: 'Fiche contact envoyée à votre téléphone',
     vcfbt: 'Fiche ouverte',
     copie: ' copié'
@@ -59,6 +65,7 @@
     nlok: 'You are subscribed. Thank you.',
     nlerr: 'The server is not responding. Please write to ' + EMAIL + '.',
     nlchamps: 'Please fill in all three fields.',
+    nlaccordko: 'Please tick the consent box.',
     copie: ' copied'
   };
 
@@ -182,6 +189,13 @@
     if (!nom || !fonction || !email || email.indexOf('@') < 1) {
       rendre(mot('nlchamps'), false);
       (f.querySelector(':invalid') || f.elements.nom).focus();
+      return;
+    }
+    // Consentement obligatoire : rien ne part tant que la case n'est pas cochée.
+    var accord = f.elements.consentement;
+    if (accord && !accord.checked) {
+      rendre(mot('nlaccordko'), false);
+      accord.focus();
       return;
     }
     var data = {

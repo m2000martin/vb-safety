@@ -27,12 +27,16 @@
           '<p class="req-intro">' + t.intro + '</p>' +
           '<div class="req-grid">' +
             '<div class="field"><label class="label" for="rq-nom">Nom et prénom</label><input class="input" id="rq-nom" name="nom" autocomplete="name" required maxlength="120"></div>' +
-            '<div class="field"><label class="label" for="rq-email">E-mail professionnel</label><input class="input" id="rq-email" name="email" type="email" autocomplete="email" required></div>' +
+            '<div class="field"><label class="label" for="rq-email">E-mail professionnel</label><input class="input" id="rq-email" name="email" type="email" autocomplete="email" inputmode="email" required></div>' +
             '<div class="field"><label class="label" for="rq-org">' + ORG_LBL + '</label><input class="input" id="rq-org" name="organisme" autocomplete="organization" required maxlength="160" placeholder="' + ORG_PH + '"></div>' +
             '<div class="field"><label class="label" for="rq-fct">Fonction</label><select class="input" id="rq-fct" name="fonction"><option value="">Choisir…</option>' + FONCTIONS.map(function (f) { return '<option>' + f + '</option>'; }).join('') + '</select></div>' +
           '</div>' +
           '<div class="field"><label class="label" for="rq-msg">Message <span class="req-opt">(facultatif)</span></label><textarea class="input" id="rq-msg" name="message" rows="3" maxlength="2000"></textarea></div>' +
           '<div class="req-hp" aria-hidden="true"><label for="rq-site">Ne pas remplir</label><input id="rq-site" name="site_web" tabindex="-1" autocomplete="off"></div>' +
+          '<label class="req-case" for="rq-accord"><input id="rq-accord" name="consentement" type="checkbox" required value="oui">' +
+            '<span>J\'accepte que mes coordonnées soient utilisées pour répondre à ma demande, conformément à la ' +
+            '<a href="/confidentialite/">politique de confidentialité</a> et aux ' +
+            '<a href="/cgu/">conditions d\'utilisation</a>. <em>*</em></span></label>' +
           '<p class="req-err" role="alert" hidden></p>' +
           '<p class="req-legal">Vos informations servent uniquement à répondre à votre demande et ne sont jamais transmises à des tiers. Elles sont conservées 12 mois au plus.</p>' +
         '</div>' +
@@ -50,6 +54,10 @@
       var bad = Array.prototype.find.call(form.querySelectorAll('[required]'), function (i) { return !i.value.trim() || (i.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(i.value.trim())); });
       form.querySelectorAll('[required]').forEach(function (i) { i.removeAttribute('aria-invalid'); });
       if (bad) { bad.setAttribute('aria-invalid', 'true'); bad.focus(); err.textContent = bad.type === 'email' && bad.value ? "Vérifiez l'adresse e-mail." : 'Merci de remplir les champs obligatoires.'; err.hidden = false; return; }
+      // Consentement obligatoire : rien n'est envoyé tant que la case n'est pas cochée.
+      var accord = form.elements.consentement;
+      if (accord && !accord.checked) { accord.setAttribute('aria-invalid', 'true'); accord.focus(); err.textContent = 'Merci de cocher la case de consentement.'; err.hidden = false; return; }
+      if (accord) accord.removeAttribute('aria-invalid');
       var data = { type: type === 'partenaire' ? 'contact' : type, page: location.pathname.slice(0, 80) };
       ['nom', 'email', 'organisme', 'fonction', 'message', 'site_web'].forEach(function (k) { data[k] = form.elements[k].value.trim(); });
       if (type === 'partenaire') data.message = ('[Partenariat] ' + data.message).trim();

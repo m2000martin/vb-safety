@@ -37,7 +37,7 @@
 <link rel="stylesheet" href="/static/nav.css?v=30">
 <link rel="stylesheet" href="/static/texte.css?v=30">
 <link rel="stylesheet" href="/static/anime.css?v=30">
-<link rel="stylesheet" href="/static/format.css?v=23">
+<link rel="stylesheet" href="/static/format.css?v=24">
 <link rel="stylesheet" href="/static/titres.css?v=2">
 </head>
 <body>
@@ -80,7 +80,19 @@
 <div class="prose" style="margin-top:28px">
 <h2 id="etre-prevenu-des-evolutions">Être prévenu des évolutions</h2>
 <p>Un e-mail quand la réglementation ou le modèle change. Rien d'autre.</p>
-<form class="alerte-form" id="alerte" novalidate><label class="sr-only" for="al-email">Votre e-mail professionnel</label><input id="al-email" name="email" type="email" autocomplete="email" placeholder="Votre e-mail professionnel" required><button class="btn btn-g" type="submit">Me prévenir</button></form>
+<!-- Case de consentement obligatoire : sans elle l'adresse partait au serveur sans
+     base légale affichée. « novalidate » retiré pour que « required » soit réellement
+     appliqué par le navigateur (le script d'envoi est partagé et ne teste pas la case). -->
+<style>
+.alerte-form .case{flex:1 0 100%;display:flex;align-items:flex-start;gap:11px;cursor:pointer;
+  margin:4px 0 0;font:400 13.5px/1.55 var(--sans);color:var(--doux);text-align:left}
+.alerte-form .case input[type=checkbox]{flex:0 0 18px;width:18px;height:18px;min-height:0;
+  margin:1px 0 0;padding:0;border:0;background:none;border-radius:3px;
+  accent-color:var(--orange,#E8590C);cursor:pointer}
+.alerte-form .case a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.alerte-form .case em{color:var(--orange,#E8590C);font-style:normal}
+</style>
+<form class="alerte-form" id="alerte"><label class="sr-only" for="al-email">Votre e-mail professionnel</label><input id="al-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="Votre e-mail professionnel" required><button class="btn btn-g" type="submit">Me prévenir</button><label class="case" for="al-accord"><input id="al-accord" name="consentement" type="checkbox" required value="oui"><span>J'accepte que mon adresse soit utilisée pour m'avertir des évolutions, conformément à la <a href="/confidentialite/">politique de confidentialité</a> et aux <a href="/cgu/">conditions d'utilisation</a>. <em>*</em></span></label></form>
 <p class="alerte-msg" id="alerte-msg" role="status" hidden></p>
 <p style="font-size:13.5px;color:var(--doux)">Voir la <a href="/confidentialite/">politique de confidentialité</a>.</p>
 </div>

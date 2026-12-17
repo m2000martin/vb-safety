@@ -26,7 +26,7 @@
 /* Hero */
 .ih { position: relative; overflow: hidden; background:
   linear-gradient(90deg, #FFFFFF 0%, rgba(255,255,255,.96) 42%, rgba(255,255,255,.55) 70%, rgba(255,255,255,.2) 100%),
-  url("../img/industrie-hero.webp") right center / cover no-repeat, linear-gradient(135deg, #FFFFFF, #F1ECE4);
+  linear-gradient(135deg, #FFFFFF, #F1ECE4);
   border-bottom: 1px solid var(--line); padding: clamp(36px, 5vw, 64px) 0 clamp(40px, 5vw, 64px); }
 .ih-grid { display: grid; grid-template-columns: 1fr; gap: 40px; align-items: center; }
 @media (min-width: 1080px) { .ih-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 32px; } }

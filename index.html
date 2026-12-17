@@ -45,7 +45,7 @@
     --os:#F2EFEA;           /* bande claire */
     --encre:#0A0C0F;
     --orange:#E8590C;       /* actions, verdicts */
-    --orange-clair:#FF7A33; /* survol */
+    --orange-clair:#FF7A33;--orange-plein:#C2470A; /* survol */
     --orange-sourd:#7C3209; /* filets et bordures */
     --texte:#FFFFFF;
     --texte-2:#B6BCC4;      /* texte courant sur fond sombre */
@@ -76,7 +76,7 @@
   }
 
   /* lien d'évitement : premier élément atteint au clavier */
-  .saut{position:absolute;left:-9999px;top:0;z-index:60;background:var(--orange);
+  .saut{position:absolute;left:-9999px;top:0;z-index:60;background:var(--orange-plein);
         color:#fff;padding:0 20px;min-height:46px;display:inline-flex;
         align-items:center;font:600 15px/1 var(--sans);text-decoration:none}
   .saut:focus{left:12px;top:12px}
@@ -114,7 +114,7 @@
   .top[data-ouvert] .burger span::after{transform:translateY(-8px) rotate(-45deg)}
 
   .onglets a.panneau-contact{display:none}   /* doublon du bouton Contact hors telephone */
-  .ecrire{grid-area:contact;background:var(--orange);color:#fff;font:600 15px/1 var(--sans);
+  .ecrire{grid-area:contact;background:var(--orange-plein);color:#fff;font:600 15px/1 var(--sans);
           text-decoration:none;padding:0 20px;min-height:44px;
           display:inline-flex;align-items:center;transition:background .15s}
   .ecrire:hover{background:var(--orange-clair)}
@@ -196,11 +196,13 @@
   .sous{font-size:clamp(16px,1.35vw,19px);line-height:1.5;color:var(--texte-2);
         max-width:72ch;margin-top:clamp(20px,2.2vw,26px)}
   .actions{display:flex;gap:12px;margin-top:clamp(24px,2.6vw,30px);flex-wrap:wrap}
+  /* --orange-plein et non --orange : sur un bouton plein le texte est
+     blanc, et #E8590C ne donne que 3,58:1. #C2470A donne 5,00:1. */
   .btn{font:600 15.5px/1 var(--sans);padding:17px 28px;text-decoration:none;
-       background:var(--orange);color:#fff;display:inline-flex;align-items:center;
-       gap:10px;border:1px solid var(--orange);cursor:pointer;
+       background:var(--orange-plein);color:#fff;display:inline-flex;align-items:center;
+       gap:10px;border:1px solid var(--orange-plein);cursor:pointer;
        transition:background .15s,border-color .15s,transform .08s}
-  .btn:hover{background:var(--orange-clair);border-color:var(--orange-clair)}
+  .btn:hover{background:#A83D08;border-color:#A83D08}
   .btn:active{transform:translateY(1px)}
   .btn.vide{background:none;border-color:var(--ligne);color:var(--texte)}
   .btn.vide:hover{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.35)}
@@ -690,7 +692,7 @@
   .cf .case{color:#454B54}
   .cf .case a:hover{color:#B8440A}
 
-  .cf .rgpd{color:#6E757E}
+  .cf .rgpd{color:#5A6069}  /* 4,06:1 -> 5,53:1 */
   .jalons span{color:#8A8F98;border-top-color:rgba(10,12,15,.15)}
   .jalons span.on{color:var(--encre);border-top-color:var(--orange)}
   .retour{color:#5A6069}
@@ -1059,8 +1061,6 @@
   }
   [].forEach.call(document.querySelectorAll('.poussiere'), poussiere);
 
-  // Le formulaire de la maquette ne part nulle part : on le dit au lieu de
-  // laisser croire à un envoi.
   // Envoi du formulaire : meme service que l'ancienne page d'accueil. Si l'appel
   // echoue, on bascule sur la messagerie du visiteur plutot que de perdre le message.
   (function () {

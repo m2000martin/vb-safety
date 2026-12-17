@@ -32,9 +32,12 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;
   border:1px solid var(--ligne);background:var(--carte);color:var(--clair);
   -webkit-tap-highlight-color:transparent;transition:transform .12s,background .15s,border-color .15s}
 .bt:active{transform:scale(.975)}
-.bt-un{background:var(--signal);border-color:var(--signal);color:#fff;
-  font-size:17px;min-height:60px;box-shadow:0 10px 26px -10px rgba(224,108,52,.75)}
-.bt-un:active{background:#c85f2c}
+/* --signal (#E06C34) sous du blanc ne donne que 3,30:1, sous le seuil AA.
+   #C2470A, l'orange plein du reste du site, donne 5,00:1. --signal reste
+   la couleur décorative de la page. */
+.bt-un{background:#C2470A;border-color:#C2470A;color:#fff;
+  font-size:17px;min-height:60px;box-shadow:0 10px 26px -10px rgba(194,71,10,.75)}
+.bt-un:active{background:#A83D08}
 .bt-un.ok{background:#2F7D43;border-color:#2F7D43;box-shadow:none}
 
 /* Le bouton Partager n'existe pas partout : la rangée doit rester correcte à
@@ -116,6 +119,19 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;
   box-shadow:0 0 0 3px rgba(224,108,52,.22)}
 #nl .piege{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 #nl .bt-un{margin-top:2px}
+
+/* Étiquettes des champs : visibles pour les lecteurs d'écran, le repère
+   visuel restant le placeholder. Position absolue : aucune cellule de grille. */
+.nl-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);
+  clip-path:inset(50%);white-space:nowrap}
+
+/* Case de consentement obligatoire (même motif que le formulaire de l'accueil) */
+#nl .case{display:flex;align-items:flex-start;gap:11px;cursor:pointer;margin:2px 0 0;
+  font:400 12.5px/1.55 var(--sans);color:var(--doux);text-align:left}
+#nl .case input[type=checkbox]{width:18px;height:18px;min-height:0;flex:0 0 18px;
+  margin:1px 0 0;padding:0;border-radius:3px;accent-color:var(--signal);cursor:pointer}
+#nl .case a{color:var(--doux);text-decoration:underline;text-underline-offset:2px}
+#nl .case em{color:var(--signal);font-style:normal}
 .nl-rgpd{margin:4px 0 0;color:var(--faible);font-size:11.5px;line-height:1.5;text-align:center}
 .nl-rgpd a{color:var(--doux)}
 .nl-msg{margin:14px 0 0;padding:13px 15px;border-radius:11px;font-size:14.5px;line-height:1.5;
