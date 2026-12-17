@@ -295,3 +295,31 @@ form,form label,table,.tableau,.faq,.textes,
 .bref .bref-puces{display:flex !important;grid-template-columns:none !important;
   padding:0 0 14px !important;border-top:0 !important;gap:4px !important;
   align-items:center !important}
+
+/* Le hero porte déjà la photo du métier : la lueur orange de secteurs.css
+   se superposait en reflet rouge sur la droite. */
+.hero.a-photo::before{display:none !important}
+
+/* ====== UNE BANDE CLAIRE ======
+   Les pages de section étaient noires de bout en bout, là où l'accueil
+   alterne noir et os. La section des enjeux passe sur l'os : elle casse la
+   page en deux et donne un repère. Le fond de particules est fixe et en
+   z-index 0 ; la section opaque en z-index 1 le recouvre d'elle-même. */
+.sec-enjeux{position:relative;z-index:1;background:#F2EFEA !important}
+.sec-enjeux .titre,.sec-enjeux h2,.sec-enjeux h3{color:#0B0C0D !important}
+.sec-enjeux p,.sec-enjeux li,.sec-enjeux .source{color:#3A4047 !important}
+.sec-enjeux .kicker,.sec-enjeux .sec-tete .kicker{color:#B8440A !important}
+.sec-enjeux a{color:#3A4047}
+.sec-enjeux a:hover{color:#B8440A}
+
+.sec-enjeux .enjeu{background:#FFFFFF !important;
+  border:1px solid rgba(10,12,15,.12) !important}
+.sec-enjeux .enjeu .n{color:rgba(232,89,12,.22) !important}
+.sec-enjeux .enjeu:hover{border-color:rgba(232,89,12,.5) !important;
+  background:#FFFFFF !important;
+  box-shadow:0 14px 34px rgba(10,12,15,.1)}
+.sec-enjeux .enjeu::before{background:var(--orange)}
+
+/* La section épinglée garde sa hauteur : sans fond opaque sur toute la
+   hauteur, le noir réapparaissait pendant le défilement bloqué. */
+.sec-enjeux.epingle{background:#F2EFEA !important}
