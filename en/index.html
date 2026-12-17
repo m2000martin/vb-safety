@@ -414,6 +414,21 @@
     border:1px solid var(--ligne);padding:14px 15px;font:400 15.5px/1.4 var(--sans);
     border-radius:0;transition:border-color .15s,background .15s}
   .cf input:hover,.cf select:hover,.cf textarea:hover{border-color:rgba(255,255,255,.28)}
+
+  /* ====== CONSENTEMENT ======
+     Case obligatoire à l'étape 1 : sans elle le formulaire collectait des
+     coordonnées sans base légale affichée. Le bouton « Continuer » la
+     contrôle au même titre que les champs requis. */
+  .cf .accord{margin-top:2px}
+  .cf .case{display:flex;align-items:flex-start;gap:11px;cursor:pointer;
+    font:400 13.5px/1.55 var(--sans);color:var(--texte-2);text-align:left}
+  .cf .case input{width:18px;height:18px;flex:0 0 18px;margin:1px 0 0;padding:0;
+    accent-color:var(--orange);cursor:pointer}
+  .cf .case a{color:inherit;text-decoration:underline;
+    text-underline-offset:2px;text-decoration-color:var(--orange)}
+  .cf .case a:hover{color:var(--orange)}
+  .cf .case em{color:var(--orange);font-style:normal}
+
   .cf input:focus,.cf select:focus,.cf textarea:focus{border-color:var(--orange);
     background:#171A1C;outline:none}
   .cf textarea{min-height:118px;resize:vertical}
@@ -664,6 +679,14 @@
   .cf input::placeholder,.cf textarea::placeholder{color:#8A8F98}
   .cf input:focus,.cf select:focus,.cf textarea:focus{border-color:var(--orange);
     outline:2px solid rgba(232,89,12,.28);outline-offset:1px}
+  .cf input:hover,.cf select:hover,.cf textarea:hover{border-color:rgba(10,12,15,.4)}
+  /* Le focus de la version sombre repeignait le champ en #171A1C :
+     texte encre sur fond noir, illisible dès qu'on cliquait dedans. */
+  .cf input:focus,.cf select:focus,.cf textarea:focus{background:#fff}
+  .cf{color-scheme:light}
+  .cf .case{color:#454B54}
+  .cf .case a:hover{color:#B8440A}
+
   .cf .rgpd{color:#6E757E}
   .jalons span{color:#8A8F98;border-top-color:rgba(10,12,15,.15)}
   .jalons span.on{color:var(--encre);border-top-color:var(--orange)}
@@ -891,6 +914,10 @@
           <option>Press</option>
           <option>Other</option>
         </select>
+      </div>
+      <div class="large e1 accord">
+        <label class="case" for="f-accord"><input id="f-accord" name="consentement" type="checkbox" required value="yes">
+          <span>I agree that my contact details may be used to answer my enquiry, in line with the <a href="/confidentialite/" hreflang="fr">privacy policy (FR)</a> and the <a href="/cgu/" hreflang="fr">terms of use (FR)</a>. <em>*</em></span></label>
       </div>
       <div class="nav-pas e1">
         <button class="btn" type="button" id="vers2">Continue</button>
@@ -1282,12 +1309,6 @@
     pouce.setAttribute('data-range', '');
   }
 
-  document.querySelector('.cf').addEventListener('submit', function (e) {
-    e.preventDefault();
-    var p = this.querySelector('.rgpd');
-    p.textContent = "Maquette : le formulaire du site en ligne envoie bien, celui-ci non.";
-    p.style.color = '#FF7A33';
-  });
 </script>
 
 
