@@ -340,3 +340,17 @@ form,form label,table,.tableau,.faq,.textes,
   .reperes{flex-direction:column;align-items:center;gap:8px}
   .reperes li{max-width:36ch}
 }
+
+/* Un seul repère : il tient sur une ligne, sans retour forcé. */
+.reperes li{max-width:none}
+@media (max-width:700px){.reperes li{max-width:44ch}}
+
+/* ====== LE HERO PREND L'ÉCRAN ======
+   Il s'arrêtait à sa hauteur de contenu (736 px) et laissait voir la bande
+   claire dès l'ouverture. Comme sur l'accueil, il occupe l'écran entier,
+   en-tête compris. 100svh et non 100vh : sur mobile la barre d'adresse
+   rétractable fausse 100vh et coupe les boutons. */
+.hero{min-height:100svh;display:flex;align-items:center;
+      box-sizing:border-box;padding-block:clamp(88px,11vh,140px) clamp(48px,7vh,96px)}
+.hero > .wrap{width:100%}
+@supports not (height:100svh){.hero{min-height:100vh}}
