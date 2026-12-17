@@ -74,7 +74,7 @@
     // Masqué quand un formulaire est à l'écran, pour ne pas le recouvrir
     if ('IntersectionObserver' in window) {
       var io = new IntersectionObserver(function (es) { es.forEach(function (e) { formulaires += e.isIntersecting ? 1 : (e.target._vu ? -1 : 0); e.target._vu = e.isIntersecting; }); formulaires = Math.max(0, formulaires); etat(); }, { threshold: 0.05 });
-      Array.prototype.forEach.call(document.querySelectorAll('form, .site-footer, footer, ol.etapes'), function (f) { io.observe(f); });
+      Array.prototype.forEach.call(document.querySelectorAll('form, .site-footer, footer, ol.etapes, .fr-pin'), function (f) { io.observe(f); });
     }
     if (mq.addEventListener) mq.addEventListener('change', etat);
   })();
@@ -94,4 +94,39 @@
     }
     ol.addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(maj); }, { passive: true }); maj();
   });
+})();
+
+/* ---- Pages de section : fond photo du hero et entrée des blocs ---- */
+(function () {
+  var PHOTOS = {
+    '/sapeurs-pompiers/': 'pompier.jpg', '/en/firefighters/': 'pompier.jpg',
+    '/industrie/': 'soudage.jpg', '/en/industry/': 'soudage.jpg',
+    '/btp/': 'enrobe.jpg', '/en/construction/': 'enrobe.jpg',
+    '/collectivites/': 'enrobe.jpg', '/en/municipalities/': 'enrobe.jpg'
+  };
+  var hero = document.querySelector('.hero');
+  var photo = PHOTOS[location.pathname];
+  // Le hero utilise déjà ::before pour sa lueur orange : le fond passe par un
+  // vrai élément plutôt que par un second pseudo-élément.
+  if (hero && photo) {
+    var f = document.createElement('span');
+    f.className = 'hero-photo'; f.setAttribute('aria-hidden', 'true');
+    f.style.setProperty('--img', 'url(/static/img/' + photo + ')');
+    hero.insertBefore(f, hero.firstChild);
+    hero.classList.add('a-photo');
+  }
+
+  if (!('IntersectionObserver' in window)) return;
+  var doux = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cibles = [].slice.call(document.querySelectorAll('.bref > div, .hero .ariane, .hero .chapeau, .hero .cta'));
+  if (!cibles.length) return;
+  cibles.forEach(function (e, i) { e.classList.add('entree'); e.style.setProperty('--rang', i % 3); });
+  if (!doux) { cibles.forEach(function (e) { e.classList.add('vu'); }); return; }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('vu'); io.unobserve(e.target);
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: .2 });
+  cibles.forEach(function (e) { io.observe(e); });
 })();

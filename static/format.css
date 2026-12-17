@@ -183,10 +183,19 @@ h2{letter-spacing:-.025em}
 form,form label,table,.tableau,.faq,.textes,
 .pied-col,.foot-col,.bas-pied,.legal{text-align:left !important}
 
-/* La barre d'action fixe passait par-dessus le contenu des pages de section,
-   notamment au-dessus de la frise comparative. La page porte déjà ses appels
-   à l'action dans le hero et en fin de section. */
-.barre-action{display:none !important}
+/* ====== BARRE D'APPEL À L'ACTION ======
+   Elle était centrée en bas de l'écran et passait par-dessus le contenu,
+   notamment au-dessus de la frise comparative. Sur ordinateur elle se range
+   en bas à droite, hors de la colonne de lecture ; sur téléphone elle garde
+   la pleine largeur, où le contenu est empilé et où le bas de l'écran est
+   la place attendue. */
+@media (min-width:861px){
+  .barre-demo{left:auto !important;right:24px !important;bottom:24px !important;
+              transform:translateY(calc(100% + 30px)) !important}
+  .barre-demo.visible{transform:none !important}
+  .barre-demo a{padding:0 24px !important;font-size:14px !important;
+                min-height:42px !important}
+}
 
 /* ====== HERO DES PAGES DE SECTION ======
    Le hero était en deux colonnes : le texte à gauche, « En bref » à droite.
@@ -223,4 +232,48 @@ form,form label,table,.tableau,.faq,.textes,
   /* Le chapeau restait aligné à gauche sous un titre centré. */
   .hero .an-hero p,.hero .an-hero .maj,.bref .bref-t{text-align:center}
   .bref > div{text-align:center}
+}
+
+/* ====== BLOCS D'OUVERTURE DES PAGES DE SECTION ======
+   Le hero, « En bref » et les enjeux étaient trois rectangles plats sur noir.
+   Une photo de métier derrière le hero, une entrée décalée des blocs, et un
+   numéro en filigrane sur les cartes d'enjeux. */
+.hero.a-photo{position:relative;overflow:hidden;isolation:isolate}
+.hero-photo{position:absolute;inset:-6%;z-index:-2;
+  background-image:var(--img);background-size:cover;background-position:center 30%;
+  filter:grayscale(.6) contrast(1.05);opacity:.22;
+  animation:derive 26s ease-in-out infinite alternate}
+.hero-photo::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(11,12,13,.72) 0%,rgba(11,12,13,.5) 38%,
+                                     rgba(11,12,13,.86) 82%,var(--fond) 100%)}
+@keyframes derive{from{transform:scale(1.02) translate(0,0)}
+                  to{transform:scale(1.1) translate(-1.4%,-1.2%)}}
+.hero.a-photo > .wrap{position:relative;z-index:1}
+
+.entree{opacity:0;transform:translateY(22px);
+  transition:opacity .6s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.entree.vu{opacity:1;transform:none}
+.bref > div.entree{transition-delay:calc(var(--rang,0) * .11s)}
+
+/* Les trois cases d'« En bref » prennent un filet orange qui se déploie. */
+.bref > div{position:relative;transition:background .3s ease}
+.bref > div::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;
+  background:var(--orange);transform:scaleX(0);transform-origin:center;
+  transition:transform .8s cubic-bezier(.2,.7,.2,1) .2s}
+.bref > div.vu::after{transform:scaleX(1)}
+.bref > div:hover{background:rgba(255,255,255,.03)}
+
+/* Les cartes d'enjeux : le numéro passe en filigrane, la carte se soulève. */
+.sec-enjeux .enjeu{transition:border-color .3s ease,transform .35s cubic-bezier(.2,.7,.3,1),
+                              background .3s ease}
+.sec-enjeux .enjeu .n{position:absolute;right:18px;top:6px;
+  font:700 68px/1 var(--tight,Inter Tight,Inter,sans-serif) !important;
+  letter-spacing:-.04em !important;color:rgba(232,89,12,.16) !important;
+  pointer-events:none}
+.sec-enjeux .enjeu h3{margin-top:4px;padding-right:92px}
+.sec-enjeux .enjeu:hover{border-color:rgba(232,89,12,.55);transform:translateY(-4px);
+  background:linear-gradient(170deg,rgba(232,89,12,.07),rgba(255,255,255,.015))}
+@media (prefers-reduced-motion:reduce){
+  .hero-photo{animation:none}
+  .entree{opacity:1;transform:none}
 }
