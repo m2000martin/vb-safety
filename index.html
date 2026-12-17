@@ -303,12 +303,8 @@
   /* Une carte est mise en avant par defaut : le visiteur voit ou commencer. */
   .espace::before{content:"";position:absolute;left:-1px;right:-1px;top:-1px;
                   height:3px;background:var(--orange);opacity:0;transition:opacity .18s}
-  .espace[data-actif]{border-color:var(--orange)}
-  .espace[data-actif]::before{opacity:1}
   /* Des que la souris entre dans la rangee, la mise en avant suit le curseur :
      sinon la premiere carte restait allumee pendant qu'on survolait une autre. */
-  .espaces:hover .espace[data-actif]{border-color:rgba(10,12,15,.11)}
-  .espaces:hover .espace[data-actif]::before{opacity:0}
   .espaces:hover .espace:hover{border-color:var(--orange)}
   .espaces:hover .espace:hover::before{opacity:1}
   @media (min-width:900px){
@@ -367,7 +363,7 @@
   .orgs li{flex:0 0 auto;position:relative;text-align:center;
            padding:16px clamp(28px,3.2vw,56px) 0}
   .orgs li::before{content:"";position:absolute;top:0;left:50%;
-                   transform:translateX(-50%);height:3px;width:28px;
+                   transform:translateX(-50%);height:7px;width:7px;
                    background:var(--orange)}
   @media (prefers-reduced-motion:reduce){
     .bandeau{overflow-x:auto;scrollbar-width:none}
@@ -575,7 +571,7 @@
             padding:22px 20px 20px}
     .espace p{max-width:none;margin-top:10px}
     .espace .aller{padding-top:24px}
-    .puces{display:flex;gap:4px;margin-top:4px}
+    .puces{display:flex;gap:4px;margin-top:4px;justify-content:center}
 
     /* Bandeau plus serre et un peu plus vif sur telephone. Fondu elargi :
        a 7 % il ne faisait que 27 px et les noms avaient l'air tranches. */
@@ -590,37 +586,53 @@
     .contact{scroll-margin-top:72px}
   }
 
-  /* ====== FER À GAUCHE ======
-     Un seul bord de référence sur toute la page, celui de gauche. Le centré
-     laissait le carrousel et le bandeau hors axe, parce qu'un défilement
-     horizontal s'accroche par nature au bord gauche. */
+  /* ====== CENTRÉ ======
+     Un seul axe, au milieu, pour tout ce qui se lit. Les champs de saisie et
+     les colonnes de liens du pied gardent leur bord gauche : un formulaire
+     centré ne se remplit pas. */
   .hero .dedans,.quoi .dedans,.entete,.legende,
   .contact .cg > div,.jalons,.parcours h2,.clair h2{
-    text-align:left;justify-items:start;align-items:flex-start}
-  .filet,.sous,.intro,.amorce,.legende,.parcours h2{margin-inline:0}
-  .intro{border-left:2px solid var(--orange);border-top:0;
-         padding-left:15px;padding-top:0;max-width:62ch}
-  .actions{justify-content:flex-start}
-  .quoi .dedans{justify-content:flex-start;text-align:left}
-  .contact .direct{justify-items:start}
-  .orgs li{text-align:left}
-  .orgs li::before{left:0;transform:none}
-  .cf .pied-form{justify-content:flex-start}
+    text-align:center;justify-items:center;align-items:center}
+  .filet,.sous,.intro,.amorce,.legende,.parcours h2{margin-inline:auto}
+  .intro{border-left:0;border-top:2px solid var(--orange);
+         padding-left:0;padding-top:12px;max-width:76ch}
+  .actions{justify-content:center}
+  .quoi .dedans{justify-content:center;text-align:center}
+  .contact .direct{justify-items:center}
+  .cf,.cf label,.cf .rgpd,.cf-msg{text-align:left}
+  .cf .pied-form{justify-content:center}
 
   /* ====== CARTES ======
-     Un index, le titre, le texte, puis la référence réglementaire du métier.
-     Une carte qui cite l'article du code du travail n'est plus une tuile. */
-  .espace{text-align:left;align-items:stretch;background:#fff;
-          border:1px solid rgba(10,12,15,.13);padding:26px 24px 24px}
-  .espace h3{text-align:left}
-  .espace p{text-align:left;max-width:none}
-  .idx{display:block;font:500 11.5px/1 var(--mono);letter-spacing:.18em;
-       color:var(--orange);margin-bottom:12px}
-  .ref{display:block;margin-top:14px;padding-top:12px;
-       border-top:1px solid rgba(10,12,15,.12);
-       font:500 11.5px/1.5 var(--mono);letter-spacing:.07em;
-       text-transform:uppercase;color:#8A8F98}
-  .espace .aller{justify-content:flex-start;margin-top:auto;padding-top:18px}
+     Le métier en photo derrière chaque carte, voile sombre, texte centré
+     dessus. Aucune carte n'est allumée au repos : c'est le survol, ou la
+     position dans le carrousel, qui en désigne une. */
+  .espace{position:relative;overflow:hidden;text-align:center;align-items:center;
+          justify-content:flex-end;min-height:300px;
+          background:#0B0C0D;border:1px solid rgba(10,12,15,.9);
+          color:#fff;padding:32px 24px 26px}
+  .espace .fond{position:absolute;inset:0;z-index:0;
+                background-size:cover;background-position:center;
+                filter:grayscale(.4) brightness(.62);
+                transition:scale .5s cubic-bezier(.2,.7,.3,1),filter .3s ease}
+  .espace .fond::after{content:"";position:absolute;inset:0;
+       background:linear-gradient(180deg,rgba(11,12,13,.25) 0%,
+                                          rgba(11,12,13,.55) 48%,
+                                          rgba(11,12,13,.88) 100%)}
+  .espace .f1{background-image:url(/static/img/pompier.jpg)}
+  .espace .f2{background-image:url(/static/img/enrobe.jpg)}
+  .espace .f3{background-image:url(/static/img/soudage.jpg)}
+  .espace > *:not(.fond){position:relative;z-index:1}
+  .espace h3{text-align:center;color:#fff}
+  .espace p{text-align:center;max-width:34ch;margin-inline:auto;
+            color:rgba(255,255,255,.9)}
+  /* Le bloc entier se pose en bas de la photo : le titre en haut et le lien
+     en bas laissaient un trou au milieu. */
+  .espace .aller{justify-content:center;margin-top:0;padding-top:18px;
+                 color:var(--orange-clair)}
+  .espace:hover .fond{scale:1.05;filter:grayscale(.1) brightness(.68)}
+  .espace:hover{border-color:var(--orange)}
+  .espace::before{opacity:0;z-index:2;transition:opacity .25s ease}
+  .espace:hover::before{opacity:1}
 
   /* ====== PAGINATION ======
      Trois segments de filet plutôt que trois points : c'est la même langue que
@@ -674,7 +686,6 @@
          box-shadow:0 12px 34px rgba(10,12,15,.16);border-color:var(--orange)}
     .espace::before{opacity:0;transition:opacity .25s ease}
     .espace.actif::before{opacity:1}
-    .espace[data-actif]:not(.actif){border-color:rgba(10,12,15,.13)}
 
     /* Rythme vertical sur une base de 8 px. */
     .clair{padding-block:48px 40px}
@@ -769,25 +780,22 @@
     </div>
 
     <div class="espaces">
-      <a class="espace" data-actif href="/sapeurs-pompiers/">
-        <span class="idx">01</span>
+      <a class="espace" href="/sapeurs-pompiers/">
+        <span class="fond f1"></span>
         <h3>Sapeurs-pompiers</h3>
         <p>Qui a été exposé, à quoi et combien de temps, à chaque intervention, sans saisie manuelle.</p>
-        <span class="ref">Tableaux 16 bis et 30 · décret du 26 déc. 2025</span>
         <span class="aller">Voir l'espace sapeurs-pompiers</span>
       </a>
       <a class="espace" href="/industrie/">
-        <span class="idx">02</span>
+        <span class="fond f2"></span>
         <h3>Industrie</h3>
         <p>La liste nominative des travailleurs exposés aux CMR, tenue à jour et exportable.</p>
-        <span class="ref">Liste nominative · art. R.4412-93-1</span>
         <span class="aller">Voir l'espace industrie</span>
       </a>
       <a class="espace" href="/collectivites/">
-        <span class="idx">03</span>
+        <span class="fond f3"></span>
         <h3>Collectivités</h3>
         <p>Le suivi des agents et le document unique, sans visite préalable ni matériel à installer.</p>
-        <span class="ref">Document unique · code du travail</span>
         <span class="aller">Voir l'espace collectivités</span>
       </a>
     </div>

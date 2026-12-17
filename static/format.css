@@ -169,11 +169,16 @@ h2{letter-spacing:-.025em}
   }
 }
 
-/* ====== FER À GAUCHE ======
-   Un seul bord de référence sur tout le site, celui de gauche : c'est la
-   langue du roll-up, et c'est ce que veulent les défilements horizontaux. */
+/* ====== CENTRÉ ======
+   Les pages de section suivent l'accueil : titres et chapeaux centrés.
+   Les formulaires, les tableaux et les colonnes de liens gardent leur bord
+   gauche, où le centrage nuit à la lecture. */
 .hero .wrap > div,.sec-tete,.chapeau,.kicker,
 .final .bande,.final .bande > div,
-.sec > .wrap > h2,.sec > .wrap > h2.kicker{text-align:left !important}
-.cta{justify-content:flex-start}
-.ariane{justify-content:flex-start;text-align:left}
+.sec > .wrap > h2,.sec > .wrap > h2.kicker{text-align:center !important}
+.hero .wrap > div > *,.sec-tete > *{margin-inline:auto}
+.cta{justify-content:center}
+.ariane{justify-content:center;text-align:center}
+
+form,form label,table,.tableau,.faq,.textes,
+.pied-col,.foot-col,.bas-pied,.legal{text-align:left !important}
