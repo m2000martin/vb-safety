@@ -343,11 +343,21 @@
      si bien que le raccord est invisible et qu'aucun nom n'est coupe en route.
      Un fondu a chaque bord fait entrer et sortir les noms au lieu de les
      trancher net sur l'arete de l'ecran. */
-  .bandeau{margin-top:clamp(38px,4.4vw,58px);margin-bottom:clamp(30px,3.4vw,44px);
-           overflow:hidden;
-           -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);
-           mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
-  .ruban{display:flex;width:max-content;animation:glisse 38s linear infinite}
+  /* Fondu aux deux bords par recouvrement, pas par masque : le masque etait
+     bien calcule mais pas rendu, et les noms se faisaient trancher net sur
+     l'arete de l'ecran. Un degrade partant du fond donne le meme resultat
+     sans dependre du support des masques. */
+  .bandeau{position:relative;
+           margin-top:clamp(38px,4.4vw,58px);margin-bottom:clamp(30px,3.4vw,44px);
+           overflow:hidden}
+  .bandeau::before,.bandeau::after{content:"";position:absolute;top:0;bottom:0;
+           width:clamp(64px,12%,180px);z-index:3;pointer-events:none}
+  .bandeau::before{left:0;background:linear-gradient(90deg,var(--fond),transparent)}
+  .bandeau::after{right:0;background:linear-gradient(270deg,var(--fond),transparent)}
+  /* z-index explicite des deux cotes : le ruban est anime donc promu sur sa
+     propre couche, et sans cela il passait devant les fondus. */
+  .ruban{position:relative;z-index:1;
+         display:flex;width:max-content;animation:glisse 38s linear infinite}
   .ruban:hover{animation-play-state:paused}
   @keyframes glisse{from{transform:translateX(0)}to{transform:translateX(-50%)}}
   .orgs{list-style:none;display:flex}
@@ -611,6 +621,39 @@
   .cf,.cf label,.cf .rgpd,.cf-msg{text-align:left}
   .cf .pied-form{justify-content:center}
   .jalons{text-align:center}
+
+  /* ====== TÉLÉPHONE : RESSERRAGE ======
+     La page faisait 3 755 px pour un écran de 660, soit 5,7 écrans, dont
+     1 022 px de pied de page — le plus gros bloc du site, et le dernier. */
+  @media (max-width:860px){
+    /* Les quatre colonnes de liens passent sur deux rangs au lieu d'une pile
+       de douze liens. */
+    .grille-pied{grid-template-columns:1fr 1fr;gap:26px 18px;
+                 padding-block:34px 6px}
+    .pied-marque{grid-column:1/-1}
+    .pied-marque p{font-size:13.5px;max-width:40ch}
+    .pied-marque .rgpd{margin-top:12px;font-size:12px;padding:8px 10px}
+    .pied-col h2{margin-bottom:6px}
+    .pied-col a{font-size:13.5px;padding-block:5px}
+    .bas-pied{padding-block:16px 24px;font-size:12px}
+
+    /* Le bandeau : fondu bien plus large, sinon les noms sont tranches net
+       sur l'arete de l'ecran, et des pas plus courts pour en voir trois. */
+    .bandeau{margin-top:26px;margin-bottom:24px}
+    .bandeau::before,.bandeau::after{width:86px}
+    .orgs li{padding-inline:18px}
+    .orgs b{font-size:18px}
+    .orgs span{font-size:12px}
+
+    /* Moins d'air entre les blocs : le centrage en avait ajoute partout. */
+    .parcours{padding-block:40px 34px}
+    .contact{padding-block:40px 44px}
+    .contact .direct{margin-top:18px}
+    .contact .direct dd{margin-top:2px}
+    .amorce{margin-top:10px}
+    .cf{margin-top:24px}
+    .legende{margin-top:0}
+  }
 </style>
 <link rel="stylesheet" href="/static/titres.css?v=2">
 </head>
