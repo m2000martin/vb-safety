@@ -182,3 +182,8 @@ h2{letter-spacing:-.025em}
 
 form,form label,table,.tableau,.faq,.textes,
 .pied-col,.foot-col,.bas-pied,.legal{text-align:left !important}
+
+/* La barre d'action fixe passait par-dessus le contenu des pages de section,
+   notamment au-dessus de la frise comparative. La page porte déjà ses appels
+   à l'action dans le hero et en fin de section. */
+.barre-action{display:none !important}
