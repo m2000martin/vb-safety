@@ -187,3 +187,40 @@ form,form label,table,.tableau,.faq,.textes,
    notamment au-dessus de la frise comparative. La page porte déjà ses appels
    à l'action dans le hero et en fin de section. */
 .barre-action{display:none !important}
+
+/* ====== HERO DES PAGES DE SECTION ======
+   Le hero était en deux colonnes : le texte à gauche, « En bref » à droite.
+   Centré à l'intérieur d'une demi-colonne, le titre n'était ni aligné à
+   gauche ni centré sur la page. Une seule colonne centrée, comme l'accueil,
+   et « En bref » passe dessous en bandeau à trois cases. */
+.hero .wrap{grid-template-columns:1fr !important;gap:clamp(36px,4vw,56px) !important;
+            align-items:stretch !important}
+.hero .an-hero{max-width:980px;margin-inline:auto;width:100%}
+.hero .ariane{justify-content:center}
+.hero .an-hero .cta{justify-content:center}
+
+.bref{width:100%}
+.bref-t{text-align:center}
+@media (min-width:860px){
+  .bref .bref-t{padding-block:14px}
+  /* Les trois chiffres côte à côte : le bandeau tient sur une ligne au lieu
+     d'empiler trois rangées sous le titre. */
+  .bref > div{display:block !important;text-align:center;padding:22px 24px 24px}
+  .bref{display:grid;grid-template-columns:repeat(3,1fr);
+        grid-template-areas:"t t t" "a b c"}
+  .bref .bref-t{grid-area:t}
+  .bref > div:nth-of-type(1){grid-area:a}
+  .bref > div:nth-of-type(2){grid-area:b}
+  .bref > div:nth-of-type(3){grid-area:c}
+  .bref > div + div{border-top:0 !important;border-left:1px solid var(--ligne)}
+  /* b est en ligne par défaut : sans display:block le chiffre et sa
+     légende se collent (« Groupe 1Le métier… »). */
+  .bref b{display:block;margin-bottom:8px}
+  .bref span{display:block}
+}
+
+@media (max-width:860px){
+  /* Le chapeau restait aligné à gauche sous un titre centré. */
+  .hero .an-hero p,.hero .an-hero .maj,.bref .bref-t{text-align:center}
+  .bref > div{text-align:center}
+}
