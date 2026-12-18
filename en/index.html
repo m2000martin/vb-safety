@@ -134,10 +134,41 @@
   /* Premier ecran plein : on retranche la hauteur de l'en-tete collant, et la
      barre basse du pouce sur telephone. svh et non vh, sinon la barre d'adresse
      mobile fait depasser le bloc. */
-  .hero{position:relative;padding-block:clamp(40px,5.6vw,84px) clamp(30px,3.4vw,48px);
+  .hero{position:relative;isolation:isolate;overflow:hidden;padding-block:clamp(40px,5.6vw,84px) clamp(30px,3.4vw,48px);
         min-height:calc(100svh - var(--entete,68px));
         display:flex;flex-direction:column;justify-content:center}
   .hero .dedans{width:100%}
+
+  /* ====== FOND DU HERO : LES TROIS MÉTIERS ======
+     Une seule photo aurait dit « entreprise de pompiers » sur une page qui
+     s'adresse à trois marchés, et aurait vidé de son sens la photo des pages
+     de section, qui sert justement à dire dans quel espace on est. Les trois
+     se succèdent en fondu lent : la profondeur sans le rétrécissement.
+     Opacité basse et forte désaturation : le titre reste maître. */
+  .fonds{position:absolute;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
+  .fonds i{position:absolute;inset:-6%;display:block;
+    background-size:cover;background-position:center 38%;
+    filter:grayscale(.6) contrast(1.06);opacity:0;
+    animation:defile 27s linear infinite}
+  .fonds i:nth-child(1){background-image:url(/static/img/pompier.jpg)}
+  .fonds i:nth-child(2){background-image:url(/static/img/soudage.jpg);animation-delay:-9s}
+  .fonds i:nth-child(3){background-image:url(/static/img/enrobe.jpg);animation-delay:-18s}
+  /* Chaque photo tient 9 s sur 27, avec 1,6 s de fondu de part et d'autre :
+     les trois ne sont jamais visibles ensemble. */
+  @keyframes defile{
+    0%{opacity:0;transform:scale(1.02)}
+    6%{opacity:.18}
+    27%{opacity:.18}
+    33%{opacity:0;transform:scale(1.06)}
+    100%{opacity:0;transform:scale(1.02)}}
+  .voile{position:absolute;inset:0;z-index:-1;pointer-events:none;
+    background:linear-gradient(180deg,rgba(11,12,13,.62) 0%,rgba(11,12,13,.34) 38%,
+                                      rgba(11,12,13,.8) 82%,var(--fond) 100%)}
+  .hero > .dedans{position:relative;z-index:1}
+  @media (prefers-reduced-motion:reduce){
+    .fonds i{animation:none;opacity:.18}
+    .fonds i:nth-child(2),.fonds i:nth-child(3){display:none}}
+
   /* Poussiere en suspension : le sujet, c'est ce qui flotte dans l'air et se
      depose. Faible densite, derive lente, jamais au premier plan. */
   /* width/height explicites : un canvas est un element remplace, inset:0 ne
@@ -779,6 +810,7 @@
 <main id="contenu">
 
 <section class="hero">
+  <span class="fonds" aria-hidden="true"><i></i><i></i><i></i></span><span class="voile" aria-hidden="true"></span>
   <canvas class="poussiere" id="poussiere" aria-hidden="true"></canvas>
   <div class="dedans">
     <p class="kick">Carcinogens · CMR agents</p>
