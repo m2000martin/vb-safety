@@ -148,7 +148,7 @@
   .fonds{position:absolute;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
   .fonds i{position:absolute;inset:-6%;display:block;
     background-size:cover;background-position:center 38%;
-    filter:grayscale(.6) contrast(1.06);opacity:0;
+    filter:grayscale(.1) contrast(1.08);opacity:0;
     animation:defile 27s linear infinite}
   .fonds i:nth-child(1){background-image:url(/static/img/pompier.jpg)}
   .fonds i:nth-child(2){background-image:url(/static/img/soudage.jpg);animation-delay:-9s}
@@ -157,16 +157,26 @@
      les trois ne sont jamais visibles ensemble. */
   @keyframes defile{
     0%{opacity:0;transform:scale(1.02)}
-    6%{opacity:.18}
-    27%{opacity:.18}
+    6%{opacity:.44}
+    27%{opacity:.44}
     33%{opacity:0;transform:scale(1.06)}
     100%{opacity:0;transform:scale(1.02)}}
+  /* Un voile uniforme éteignait toute la photo : on ne distinguait plus le
+     sujet. Halo sombre centré sur le bloc de texte, qui garde le contraste
+     là où il y a du texte et laisse la photo lisible sur les bords. */
   .voile{position:absolute;inset:0;z-index:-1;pointer-events:none;
-    background:linear-gradient(180deg,rgba(11,12,13,.62) 0%,rgba(11,12,13,.34) 38%,
-                                      rgba(11,12,13,.8) 82%,var(--fond) 100%)}
+    background:
+      radial-gradient(ellipse 66% 60% at 50% 51%,rgba(11,12,13,.91) 0%,
+                      rgba(11,12,13,.68) 62%,rgba(11,12,13,.1) 100%),
+      linear-gradient(180deg,rgba(11,12,13,.38) 0%,rgba(11,12,13,.12) 34%,
+                             rgba(11,12,13,.72) 88%,var(--fond) 100%)}
   .hero > .dedans{position:relative;z-index:1}
+  /* Le sur-titre est en 12 px : sur l'orange vif il tombait à 4,6 : 1
+     par-dessus la photo, sans marge. L'orange clair de la palette lui
+     en redonne, sans changer la couleur perçue à cette taille. */
+  .hero .kick{color:var(--orange-clair)}
   @media (prefers-reduced-motion:reduce){
-    .fonds i{animation:none;opacity:.18}
+    .fonds i{animation:none;opacity:.44}
     .fonds i:nth-child(2),.fonds i:nth-child(3){display:none}}
 
   /* Poussiere en suspension : le sujet, c'est ce qui flotte dans l'air et se
