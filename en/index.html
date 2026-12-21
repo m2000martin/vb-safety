@@ -150,7 +150,10 @@
     background-size:cover;background-position:center 38%;
     filter:grayscale(.1) contrast(1.08);opacity:0;
     animation:defile 27s linear infinite}
-  .fonds i:nth-child(1){background-image:url(/static/img/pompier.jpg)}
+  /* Cadrage propre a chaque photo. A 38 % le casque sortait par le haut ;
+     a 24 % il tient entier au-dessus du titre. */
+  .fonds i:nth-child(1){background-image:url(/static/img/pompier.jpg);
+    background-position:center 24%}
   .fonds i:nth-child(2){background-image:url(/static/img/soudage.jpg);animation-delay:-9s}
   .fonds i:nth-child(3){background-image:url(/static/img/enrobe.jpg);animation-delay:-18s}
   /* Chaque photo tient 9 s sur 27, avec 1,6 s de fondu de part et d'autre :
