@@ -35,8 +35,35 @@
 @media (prefers-reduced-motion: reduce) {
   .etapes.serp li .serp-c { opacity: 1; transform: none; transition: none; }
 }
-/* Section figée pendant le dessin (ordinateur) */
-.sec.serp-epingle { height: 240vh; padding: 0; }
-.sec.serp-epingle > .wrap { position: sticky; top: 72px; min-height: calc(100vh - 72px); display: flex; flex-direction: column; justify-content: center; box-sizing: border-box; padding-top: 24px; padding-bottom: 24px; }
-/* Section figée : place réservée en bas pour la barre d'action fixe */
-.sec.serp-epingle > .wrap { padding-bottom: 104px; }
+/* ====== SECTION FIGÉE PENDANT LE DESSIN ======
+   Le bloc était en min-height : dès que son contenu dépassait la hauteur de
+   la fenêtre, il cessait de tenir en place et défilait avec la page — d'où
+   l'impression qu'il ne se figeait pas, et le titre coupé sous l'en-tête sur
+   les écrans courts. En height, il tient la fenêtre quelle qu'elle soit.
+   svh et non vh : sur mobile, la barre d'adresse rétractable fausse vh. */
+.sec.serp-epingle { height: calc(100svh + 820px); padding: 0; }
+.sec.serp-epingle > .wrap {
+  position: sticky; top: 72px;
+  height: calc(100svh - 72px);
+  display: flex; flex-direction: column; justify-content: center;
+  box-sizing: border-box;
+  padding-top: clamp(12px, 2vh, 24px);
+  padding-bottom: clamp(16px, 3vh, 36px);
+}
+@supports not (height: 100svh) {
+  .sec.serp-epingle { height: calc(100vh + 820px); }
+  .sec.serp-epingle > .wrap { height: calc(100vh - 72px); }
+}
+
+/* Le contenu se resserre avec la hauteur disponible, pour que les quatre
+   étapes et le tracé tiennent sans déborder sur un écran court. */
+.serp-epingle .sec-tete { margin-bottom: clamp(16px, 3vh, 40px); }
+.serp-epingle .sec-tete h2 { font-size: clamp(26px, 4.2vh, 42px) !important; }
+@media (min-width: 860px) {
+  .serp-epingle .etapes.serp { grid-template-rows: auto clamp(88px, 15vh, 150px) auto; }
+  .serp-epingle .etapes.serp li .serp-c { padding: clamp(8px, 1.6vh, 18px) 20px; }
+  .serp-epingle .etapes.serp h3 { font-size: clamp(17px, 2.5vh, 23px) !important; }
+  .serp-epingle .etapes.serp p { font-size: clamp(13.5px, 1.9vh, 16px); line-height: 1.5; }
+  .serp-epingle .etapes.serp li:nth-of-type(odd) .serp-pt { bottom: clamp(-58px, -7vh, -40px); }
+  .serp-epingle .etapes.serp li:nth-of-type(even) .serp-pt { top: clamp(-58px, -7vh, -40px); }
+}
