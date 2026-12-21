@@ -384,6 +384,44 @@
      et en coupait un a chaque bord. Grille fixe, chaque organisme entier. */
   .parcours{background:var(--fond);padding-block:clamp(64px,7vw,104px) clamp(48px,5vw,76px);
             position:relative}
+  /* ====== OÙ NOUS AVONS TRAVAILLÉ ======
+     Le bandeau défilant ne montrait que deux ou trois organismes à la fois,
+     alors que l'argument de la section est justement l'accumulation : sept
+     organisations, du terrain à la recherche. Grille fixe, et le mouvement
+     se réduit à l'entrée. La mention passe au-dessus des noms, où elle est
+     lue avant eux. */
+  .eti-org{display:block;text-align:center;font:600 12px/1 var(--mono);
+    letter-spacing:.16em;text-transform:uppercase;color:var(--orange-clair);
+    margin-bottom:clamp(34px,4vw,52px)}
+  .parcours h2{margin-bottom:clamp(18px,2vw,26px)}
+
+  /* Sept éléments : une grille à colonnes fixes laisserait une dernière
+     rangée bancale. En flex, les trois dernières se recentrent d'elles-mêmes. */
+  .orgs-fixe{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;
+    gap:clamp(30px,3.6vw,52px) 0;margin:0 auto;padding:0;max-width:1120px}
+  .orgs-fixe li{flex:0 0 25%;text-align:center;position:relative;padding:20px 12px 0;
+    opacity:0;transform:translateY(16px);
+    animation:venir .55s cubic-bezier(.2,.7,.2,1) forwards}
+  .orgs-fixe li::before{content:"";position:absolute;top:0;left:50%;
+    transform:translateX(-50%);width:7px;height:7px;background:var(--orange)}
+  .orgs-fixe b{display:block;font:700 clamp(21px,2.1vw,29px)/1.15 var(--tight);
+    letter-spacing:-.02em}
+  .orgs-fixe span{display:block;margin-top:8px;font:400 13.5px/1.45 var(--sans);
+    color:var(--texte-3)}
+  .orgs-fixe li:nth-child(1){animation-delay:0s}
+  .orgs-fixe li:nth-child(2){animation-delay:.08s}
+  .orgs-fixe li:nth-child(3){animation-delay:.16s}
+  .orgs-fixe li:nth-child(4){animation-delay:.24s}
+  .orgs-fixe li:nth-child(5){animation-delay:.32s}
+  .orgs-fixe li:nth-child(6){animation-delay:.40s}
+  .orgs-fixe li:nth-child(7){animation-delay:.48s}
+  @keyframes venir{to{opacity:1;transform:none}}
+  @media (max-width:860px){.orgs-fixe li{flex:0 0 50%}}
+  @media (max-width:360px){.orgs-fixe li{flex:0 0 100%}}
+  @media (prefers-reduced-motion:reduce){
+    .orgs-fixe li{animation:none;opacity:1;transform:none}}
+  .parcours .legende{margin-top:clamp(34px,4vw,54px);max-width:46ch;
+    margin-inline:auto;text-align:center}
   .parcours h2{font-family:var(--tight);font-size:clamp(23px,2.8vw,36px);
                line-height:1.1;letter-spacing:-.025em;font-weight:700;max-width:23ch}
   /* Bandeau defilant : les organismes passent en continu de droite a gauche.
@@ -903,30 +941,17 @@
   <canvas class="poussiere" aria-hidden="true"></canvas>
   <div class="dedans">
     <h2>Notre équipe a étudié et travaillé au cœur du problème.</h2>
-  </div>
-  <div class="bandeau">
-    <div class="ruban">
-      <ul class="orgs">
+    <span class="eti-org">Où nous avons travaillé et étudié</span>
+    <ul class="orgs-fixe">
       <li><b>SDIS 77</b><span>France · Sapeurs-pompiers</span></li>
-      <li><b>Dräger</b><span>Allemagne · Sécurité et décontamination</span></li>
+      <li><b>SDIS 66</b><span>France · Feux de forêt</span></li>
+      <li><b>BSPP</b><span>France · Sapeurs-pompiers</span></li>
+      <li><b>Dräger</b><span>Allemagne · Sécurité incendie</span></li>
       <li><b>Airbus</b><span>Allemagne · Industrie</span></li>
       <li><b>INSA Lyon</b><span>France · Ingénierie</span></li>
-      <li><b>SDIS 66</b><span>France · Sapeurs-pompiers</span></li>
-      <li><b>KAIST</b><span>Corée du Sud · Recherche académique</span></li>
-      </ul>
-      <ul class="orgs" aria-hidden="true">
-      <li><b>SDIS 77</b><span>France · Sapeurs-pompiers</span></li>
-      <li><b>Dräger</b><span>Allemagne · Sécurité et décontamination</span></li>
-      <li><b>Airbus</b><span>Allemagne · Industrie</span></li>
-      <li><b>INSA Lyon</b><span>France · Ingénierie</span></li>
-      <li><b>SDIS 66</b><span>France · Sapeurs-pompiers</span></li>
-      <li><b>KAIST</b><span>Corée du Sud · Recherche académique</span></li>
-      </ul>
-    </div>
-  </div>
-  <div class="dedans">
-    <p class="legende">Organismes où les membres de VB Safety ont travaillé ou étudié
-       par le passé.</p>
+      <li><b>KAIST</b><span>Corée du Sud · Recherche</span></li>
+    </ul>
+    <p class="legende">Ces organisations ne sont ni partenaires de VB Safety ni prescriptrices de ses produits.</p>
   </div>
 </section>
 
@@ -1370,36 +1395,6 @@
     pouce.setAttribute('data-range', '');
   }
 
-  /* Equipe sur telephone : le bandeau unique se dedouble en deux lignes qui
-     defilent en sens inverse, trois organismes chacune. Fait en JS plutot
-     qu'en dur dans le HTML pour que le balisage reste celui d'une seule
-     liste sur ordinateur, et pour que le repli sans script soit la ligne
-     unique actuelle. */
-  (function () {
-    var un = document.querySelector('.parcours .bandeau');
-    if (!un || innerWidth > 860) return;
-    var listes = un.querySelectorAll('.orgs');
-    if (listes.length < 2 || listes[0].children.length < 4) return;
-    var coupe = Math.ceil(listes[0].children.length / 2);
-
-    var deux = un.cloneNode(true);
-    deux.querySelector('.ruban').classList.add('inverse');
-    deux.setAttribute('aria-hidden', 'true');
-    // Le clone herite de .rvl, pose plus haut, mais l'observateur ne le
-    // surveille pas : sans ca il resterait a opacite 0.
-    deux.classList.remove('rvl');
-    un.insertAdjacentElement('afterend', deux);
-
-    function garder(bandeau, debut, fin) {
-      [].forEach.call(bandeau.querySelectorAll('.orgs'), function (ul) {
-        [].slice.call(ul.children).forEach(function (li, i) {
-          if (i < debut || i >= fin) li.remove();
-        });
-      });
-    }
-    garder(un, 0, coupe);
-    garder(deux, coupe, 99);
-  })();
 
 </script>
 
