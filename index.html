@@ -401,25 +401,36 @@
     gap:clamp(30px,3.6vw,52px) 0;margin:0 auto;padding:0;max-width:1120px}
   .orgs-fixe li{flex:0 0 25%;text-align:center;position:relative;padding:20px 12px 0;
     opacity:0;transform:translateY(16px);
-    animation:venir .55s cubic-bezier(.2,.7,.2,1) forwards}
+    transition:opacity .5s ease,transform .55s cubic-bezier(.2,.7,.2,1)}
+  .orgs-fixe.vu li{opacity:1;transform:none}
   .orgs-fixe li::before{content:"";position:absolute;top:0;left:50%;
     transform:translateX(-50%);width:7px;height:7px;background:var(--orange)}
   .orgs-fixe b{display:block;font:700 clamp(21px,2.1vw,29px)/1.15 var(--tight);
     letter-spacing:-.02em}
   .orgs-fixe span{display:block;margin-top:8px;font:400 13.5px/1.45 var(--sans);
     color:var(--texte-3)}
-  .orgs-fixe li:nth-child(1){animation-delay:0s}
-  .orgs-fixe li:nth-child(2){animation-delay:.08s}
-  .orgs-fixe li:nth-child(3){animation-delay:.16s}
-  .orgs-fixe li:nth-child(4){animation-delay:.24s}
-  .orgs-fixe li:nth-child(5){animation-delay:.32s}
-  .orgs-fixe li:nth-child(6){animation-delay:.40s}
-  .orgs-fixe li:nth-child(7){animation-delay:.48s}
-  @keyframes venir{to{opacity:1;transform:none}}
+  .orgs-fixe li:nth-child(1){transition-delay:0s}
+  .orgs-fixe li:nth-child(2){transition-delay:.08s}
+  .orgs-fixe li:nth-child(3){transition-delay:.16s}
+  .orgs-fixe li:nth-child(4){transition-delay:.24s}
+  .orgs-fixe li:nth-child(5){transition-delay:.32s}
+  .orgs-fixe li:nth-child(6){transition-delay:.40s}
+  .orgs-fixe li:nth-child(7){transition-delay:.48s}
+  /* Survol : le carré s'étire en barre, le nom se soulève, la légende
+     s'éclaircit. Les organisations ne sont pas des liens — ce ne sont pas
+     des partenaires — donc le repère visuel remplace le clic. */
+  .orgs-fixe li::before{transition:width .3s cubic-bezier(.2,.7,.2,1),
+    background .3s ease}
+  .orgs-fixe b{transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+  .orgs-fixe span{transition:color .3s ease}
+  .orgs-fixe li:hover::before{width:30px;background:var(--orange-clair)}
+  .orgs-fixe li:hover b{transform:translateY(-3px)}
+  .orgs-fixe li:hover span{color:var(--texte-2)}
+
   @media (max-width:860px){.orgs-fixe li{flex:0 0 50%}}
   @media (max-width:360px){.orgs-fixe li{flex:0 0 100%}}
   @media (prefers-reduced-motion:reduce){
-    .orgs-fixe li{animation:none;opacity:1;transform:none}}
+    .orgs-fixe li{transition:none;opacity:1;transform:none}}
   .parcours .legende{margin-top:clamp(34px,4vw,54px);max-width:46ch;
     margin-inline:auto;text-align:center}
   .parcours h2{font-family:var(--tight);font-size:clamp(23px,2.8vw,36px);
@@ -946,10 +957,10 @@
       <li><b>SDIS 77</b><span>France · Sapeurs-pompiers</span></li>
       <li><b>SDIS 66</b><span>France · Feux de forêt</span></li>
       <li><b>BSPP</b><span>France · Sapeurs-pompiers</span></li>
-      <li><b>Dräger</b><span>Allemagne · Sécurité incendie</span></li>
+      <li><b>Dräger</b><span>Allemagne · Industrie</span></li>
       <li><b>Airbus</b><span>Allemagne · Industrie</span></li>
       <li><b>INSA Lyon</b><span>France · Ingénierie</span></li>
-      <li><b>KAIST</b><span>Corée du Sud · Recherche</span></li>
+      <li><b>KAIST</b><span>Corée du Sud · Ingénierie, recherche</span></li>
     </ul>
     <p class="legende">Ces organisations ne sont ni partenaires de VB Safety ni prescriptrices de ses produits.</p>
   </div>
@@ -1395,6 +1406,19 @@
     pouce.setAttribute('data-range', '');
   }
 
+
+  /* L'entrée des organisations se déclenche quand la bande arrive à l'écran.
+     En CSS seul, l'animation était terminée avant qu'on y soit : personne ne
+     la voyait jamais. */
+  (function () {
+    var bande = document.querySelector('.orgs-fixe');
+    if (!bande) return;
+    if (!('IntersectionObserver' in window)) { bande.classList.add('vu'); return; }
+    new IntersectionObserver(function (v, o) {
+      if (!v[0].isIntersecting) return;
+      bande.classList.add('vu'); o.disconnect();
+    }, { threshold: .25 }).observe(bande);
+  })();
 
 </script>
 
